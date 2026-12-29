@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#0d1420);--card:light-dark(#fff,#172132);--ink:light-dark(#131c2b,#e9eef6);--dim:light-dark(#566275,#9dabc0);--line:light-dark(#dbe1e9,#2a374c);--navy:#0a2f66;--lime:#a5f268;--key:light-dark(#0a4aa6,#8fbaff);--soft:light-dark(#f5f8fc,#1d293c);--red:#d11a2a;--ok:light-dark(#137a3a,#6fdc93);--okbg:light-dark(#eaf8ee,#14301f);--vio:#5b52dd}
+:root{color-scheme:only light;--bg:light-dark(#eef1f5,#0d1420);--card:light-dark(#fff,#172132);--ink:light-dark(#131c2b,#e9eef6);--dim:light-dark(#566275,#9dabc0);--line:light-dark(#dbe1e9,#2a374c);--navy:#0a2f66;--lime:#a5f268;--key:light-dark(#0a4aa6,#8fbaff);--soft:light-dark(#f5f8fc,#1d293c);--red:#d11a2a;--ok:light-dark(#137a3a,#6fdc93);--okbg:light-dark(#eaf8ee,#14301f);--vio:#5b52dd}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
