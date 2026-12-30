@@ -98,3 +98,8 @@ input:not([type=range],[type=checkbox],[type=color]),select,textarea{width:100%;
  .ed .notes{overflow:visible}.notes>header{position:static}
  th:nth-child(n+3):nth-child(-n+6),td:nth-child(n+3):nth-child(-n+6){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 휴대폰: 검수 버튼이 잘리지 않게 표를 줄이고, 제목은 한 줄로, 등록 버튼이 입력 칸을 가리지 않게 한다 */
+@media(max-width:560px){
+ th:nth-child(7),td:nth-child(7){display:none}.tw{padding-inline:8px}td:nth-child(2){min-width:0}td:first-child{white-space:nowrap}td button{padding:0 10px}
+ .rtop{justify-content:space-between}.rtop span{display:none}.rtop b{order:1;flex:1 1 100%}
+ .send{position:static}}
