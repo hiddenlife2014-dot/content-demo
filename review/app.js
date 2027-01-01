@@ -31,7 +31,7 @@ function dash(){
  if(/^\d{4}-\d\d-\d\d$/.test(dl||'')){const[y,m,q]=dl.split('-').map(Number),n=new Date();const k=Math.round((new Date(y,m-1,q)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);d=k<0?'마감일 경과':k?'D-'+k:'오늘 마감'}
  const ready=['project','courses','lessons','captures'].every(k=>S.loaded.has(k));
  const stg=(ls,bars)=>`<div class="stages">${STAGES.map(([k,n,c])=>{const v=avg(ls.map(l=>val(l,k)));return`<div>${n}${bars?`<div class="bar" style="--c:${c}"><i style="width:${v}%"></i></div>`:' '}<b>${p1(v)}</b></div>`}).join('')}</div>`;
- app.innerHTML=`<div class="top"><div><h1>${esc(S.project?.name||'콘텐츠 검수 시스템')}</h1>${canManage?ib('project','edit','사업 정보 수정','사업 정보')+ib('reset','undo','시연 내용을 처음 상태로 되돌리기','처음 상태로'):''}</div></div><main>
+ app.innerHTML=`<div class="top"><div><img class="mp" src="../metapilot.svg" alt="AI 에이전트 메타파일럿" width="128" height="28"><h1>${esc(S.project?.name||'콘텐츠 검수 시스템')}</h1>${canManage?ib('project','edit','사업 정보 수정','사업 정보')+ib('reset','undo','시연 내용을 처음 상태로 되돌리기','처음 상태로'):''}</div></div><main>
  ${S.err?`<p class="empty">${esc(S.err)}</p>`:''}
  <div class="tiles"><div><b>${p1(all)}</b><span>전체 진행률</span></div><div><b>${done}<small> / ${L.length}</small></b><span>검수 완료 차시</span></div><div><b>${S.caps.filter(open).length}</b><span>미수정 검수내역</span></div><div><b>${d}</b><span>${dl?'마감 '+esc(dl.replaceAll('-','.')):'마감일'}</span></div></div>
  <section class="all" aria-label="전체 진행률"><div class="bar"><i style="width:${all}%"></i></div>${stg(L)}</section>

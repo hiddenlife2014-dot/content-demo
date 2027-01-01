@@ -397,7 +397,7 @@ var Core = (function () {
       arr(d.files).slice(0, 80).forEach(function (r) {
         var f = r && store.file(r.id); if (!f || !f.sid || !t(r.summary, 10)) return;
         store.putReview({ key: f.id + '|' + f.ver, file: f.id, name: f.name, sid: f.sid, w: f.w, l: f.l, stage: f.stage, ver: f.ver, at: at, grade: ['좋음', '보완', '수정 필요'].indexOf(r.grade) >= 0 ? r.grade : '보완', summary: t(r.summary, 600), good: list(r.good), fix: list(r.fix), scope: t(r.scope, 120) }); n++;
-        act({ kind: 'ai', at: at, sid: f.sid, w: f.w, l: f.l, stage: f.stage, who: 'Claude', text: stageOf(f.stage).name + ' v' + f.ver + ' 검토', result: t(r.summary, 90), file: f.id });
+        act({ kind: 'ai', at: at, sid: f.sid, w: f.w, l: f.l, stage: f.stage, who: '메타파일럿', text: stageOf(f.stage).name + ' v' + f.ver + ' 검토', result: t(r.summary, 90), file: f.id });
       });
       var data = { headline: t(d.headline, 120), summary: t(d.summary, 900), seen: Math.max(n, +d.seen || 0), reviewed: n,
         actions: arr(d.actions).filter(function (a) { return a && t(a.text, 5); }).slice(0, 8).map(function (a) { return { text: t(a.text, 240), sid: ids[a.sid] ? a.sid : '', level: ['위험', '주의', '참고'].indexOf(a.level) >= 0 ? a.level : '참고' }; }),
