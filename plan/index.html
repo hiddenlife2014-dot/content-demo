@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>과정 기획 현황</title>
+<meta name="claude:search" content="온라인 강의 과정의 기획을 고객사 담당자에게 보여 주는 메인 화면. 첫 화면에서 원고 글자가 흩어졌다 강의 장면으로 모이고, 기획 과정을 단계별로 따라가고, 차시별 진행선을 보고, 완성된 기획안을 연다. 짙은 남색 바탕에 파랑과 노랑, 시연용 프로젝트 포털.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="preload" href="fonts/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="mp.css">
+<style>
+.hero{background:var(--night);color:#fff;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.stage{flex:1;position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:20px}
+.hero h1{font-size:clamp(58px,8.6vw,148px);line-height:1.03;letter-spacing:-.065em}
+.hero .sub{font-size:clamp(17px,1.45vw,21px);line-height:1.6;color:#c6d1ea;margin:26px 0 30px;max-width:25em}
+.hero .go{display:flex;flex-wrap:wrap;gap:10px}
+.hero canvas{display:block;width:100%;height:min(66vh,680px)}
+.rail{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.rail a{position:relative;padding:20px 8px 26px 0;text-decoration:none;color:#8d9bbd;font-weight:600;font-size:17px;border-top:2px solid #ffffff24;transition:color .4s}
+.rail a::before{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--sun)}
+.rail a.on{color:#fff}.rail a.on::before{width:100%;transition:width 3.6s linear}.rail a.past::before{width:100%}.rail a:hover{color:#fff}
+
+.now{padding-block:clamp(64px,9vw,136px) clamp(56px,7vw,110px)}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px 72px;align-items:end}
+.need li{border-top:1.5px solid var(--ink)}.need li+li{border-color:var(--line)}.need a,.need li>div{display:flex;gap:16px;align-items:center;min-height:62px;padding:10px 0;text-decoration:none}.need b{flex:none;width:5em}.need span:last-child{margin-left:auto;flex:none;font-weight:600;color:var(--sub)}.need a span:last-child{color:var(--blue);font-weight:800}
+.chart{margin-top:clamp(44px,5vw,76px);--a:66px;--b:minmax(0,17em)}
+.ax,.ls{display:grid;grid-template-columns:var(--a) var(--b) minmax(0,1fr);align-items:center}
+.ax{font-size:15px;font-weight:600;color:var(--sub);padding-bottom:10px}.ax div{grid-column:3;display:grid;grid-template-columns:repeat(5,1fr)}.ax span{text-align:right;padding-right:2px}
+.wk{border-top:1px solid var(--line);padding-block:9px}
+.ls{min-height:50px}.ls .w{font-weight:800}.ls h3{font-size:18px;font-weight:600;padding-right:14px}.ls h3 i{font-style:normal;color:var(--sub);font-size:14px;margin-right:12px;display:inline-block;width:3.2em}
+.tr{position:relative;height:50px;background:linear-gradient(90deg,transparent calc(100% - 1px),var(--line) 0) 0 0/20% 100%}
+.ba{position:absolute;left:0;top:19px;height:12px;border-radius:9px;background:linear-gradient(90deg,#d3dbff,#8fa1ff);transform-origin:0 50%;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}
+.tr small{position:absolute;top:14px;font-weight:600;padding-left:12px;white-space:nowrap}
+.dot{position:absolute;left:0;top:19px;width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px #b9c2d8}.dot+small{left:12px;color:#7a849d;font-weight:400}
+.ls.ok{min-height:92px}.ls.ok h3{font-size:22px;font-weight:800;line-height:1.3}.ls.ok h3 i{display:block;color:var(--blue);font-weight:800}
+.ls.ok .tr{height:92px}.big{position:absolute;inset:6px 0;border-radius:18px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 26px;text-decoration:none;overflow:hidden;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.big svg{position:absolute;right:160px;top:-40px;height:170px}.big b{font-size:19px;position:relative}.big span{position:relative;background:#fff;color:var(--night);border-radius:99px;padding:9px 18px;font-weight:800;font-size:15px;transition:transform .2s}.big:hover span{transform:translateX(4px)}
+.end{background:var(--night);color:#fff;padding-block:clamp(56px,7vw,104px) 36px}.end h2{max-width:13em}.end .go{margin:32px 0 clamp(56px,7vw,100px)}.end small{color:#a3b0cf;display:block;border-top:1px solid #ffffff24;padding-top:20px}
+
+#tour{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--night);color:#fff;z-index:8}
+.desk{flex:1;overflow:auto;display:flex}.desk>div{width:100%;max-width:1360px;margin:auto;padding:16px clamp(18px,4.5vw,64px) 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:clamp(28px,5vw,88px);align-items:center}
+.pp{background:#fbfaf6;color:var(--ink);padding:26px 30px;border-radius:6px;font-size:14.5px;line-height:1.5;box-shadow:0 30px 80px #0009;letter-spacing:-.02em}
+.new .pp{animation:drop .8s cubic-bezier(.2,.8,.2,1) both}@keyframes drop{from{transform:translateY(60px) rotate(-5deg);opacity:0}}
+.pp h3{font-size:20px;margin-bottom:8px}.pp h4{margin:11px 0 1px;font-size:14px;font-weight:800}
+.pp p{display:flex;gap:10px;justify-content:space-between;align-items:center;padding:2px 0;transition:opacity .4s}.pp p span{background:linear-gradient(var(--c,transparent),var(--c,transparent)) 0 60%/100% 88% no-repeat;border-radius:3px}
+.pp .hi span{--c:#ffe27a}.pp .lo span{--c:#dbe2ff}.mark .hi span,.mark .lo span{animation:sweep .7s .25s both}@keyframes sweep{from{background-size:0 88%}}
+.pp em{flex:none;font-style:normal;font-size:13px;font-weight:600;background:var(--ink);color:#fff;padding:3px 10px;border-radius:99px;animation:pop .4s .8s both}.pp em.w{background:var(--blue)}@keyframes pop{from{opacity:0;transform:scale(.7)}}
+.pp.fo>*{opacity:.22}.pp.fo>.hi{opacity:1}
+.sk{display:block;width:100%;border-radius:20px;margin-top:20px;background:var(--deep);animation:drop2 .7s both}@keyframes drop2{from{transform:translateY(30px);opacity:0}}
+.say h2{font-size:clamp(32px,4vw,58px)}.say>p{font-size:clamp(17px,1.4vw,20px);margin-top:16px;max-width:30em;color:#c6d1ea}
+.say ul{margin-top:26px}.say li{padding:15px 0;line-height:1.5;border-top:1px solid #ffffff2e;color:#c6d1ea}.say li b{font-size:20px;color:#fff;display:block}
+.say li.yes{background:var(--blue);color:#fff;border:0;border-radius:18px;padding:20px 24px;margin-bottom:8px}.say li.yes b{font-size:26px}.say li.yes i{float:right;font-style:normal;font-weight:800;color:var(--sun)}.say li.yes+li{border:0}.say li.no b{color:#a3b0cf}.say li.no{color:#93a1c2}
+.say .pill{margin-top:30px;min-height:64px;padding:0 34px;font-size:20px;background:var(--sun)}
+.desk .s{font-size:14px;color:#93a1c2;margin-top:20px;max-width:none}
+.steps .in{display:flex;gap:28px;align-items:center;padding-bottom:16px}.steps .rail{flex:1}.steps .rail a{padding:14px 6px 12px 0;min-height:48px}.steps .rail a.on::before{transition:none;width:100%}.steps .pill{flex:none;min-width:150px}
+.fan{position:relative;aspect-ratio:1.16;width:100%;max-width:640px;margin:auto}.fan>div{position:absolute;width:76%;height:54%;border-radius:22px;padding:5% 6%;box-shadow:0 24px 60px #0007;font-size:clamp(23px,2.5vw,38px);font-weight:800;line-height:1.2;letter-spacing:-.045em;overflow:hidden}
+.fan>div:nth-child(1){left:0;top:0;background:#fbfaf6;color:var(--ink);animation:f1 .8s both}.fan>div:nth-child(2){left:12%;top:23%;background:var(--sun);color:var(--ink);animation:f2 .8s .1s both}.fan>div:nth-child(3){left:24%;top:46%;background:var(--blue);animation:f3 .8s .2s both}
+@keyframes f1{from{transform:translate(-30%,-10%) rotate(-7deg);opacity:0}}@keyframes f2{from{transform:translate(20%,10%) rotate(5deg);opacity:0}}@keyframes f3{from{transform:translate(30%,20%) rotate(9deg);opacity:0}}
+.fan small{display:block;font-weight:600;letter-spacing:-.02em;font-size:15px;margin-bottom:4px}.fan span{position:relative}.fan svg{position:absolute;right:-12%;top:12%;width:62%}
+
+#view{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--blue);z-index:9}#view header{background:var(--night)}#view .in{width:100%;margin:0 auto}#view iframe{flex:1;width:100%;border:0;background:var(--blue)}
+
+@media(min-width:1800px){.hero h1{font-size:184px}.hero .sub{font-size:26px}.hero .pill,.steps .pill{font-size:20px;min-height:64px;padding-inline:32px}.rail a{font-size:21px}.desk>div{max-width:1660px;padding-inline:78px}.pp,.fan{zoom:1.22}.say ul,.say>p,.say .pill{zoom:1.2}.say h2{font-size:72px}}
+@media(max-width:900px){
+ .stage{grid-template-columns:minmax(0,1fr);align-content:center}.hero .l{order:1;padding-bottom:26px}.hero canvas{height:min(40vh,400px)}.hero h1{font-size:clamp(50px,13.5vw,100px)}
+ .top{grid-template-columns:minmax(0,1fr)}.chart{--a:44px;--b:minmax(0,11em)}
+ .desk>div{grid-template-columns:minmax(0,1fr);gap:28px}.desk>div,.desk{align-items:start}.say{order:-1}.fan{width:min(100%,460px)}
+}
+@media(max-width:640px){
+ .rail a{font-size:13px;letter-spacing:-.04em}.hero .sub{margin:18px 0 22px}.pill{min-height:50px;padding:0 20px}
+ .ax{display:none}.ls,.ls.ok{grid-template-columns:38px minmax(0,1fr);padding-block:6px}.ls .tr{grid-column:2}.tr{height:32px}.ba,.dot{top:10px}.tr small{top:-25px;left:auto!important;right:0;font-size:13px}.big svg{display:none}.ls.ok .tr{height:84px}
+ .need a,.need li>div{flex-wrap:wrap;gap:2px 12px}.need b{width:auto}.need span:last-child{margin-left:0;width:100%}
+ .steps .in{flex-direction:column;align-items:stretch;gap:4px}#tour .mp p{display:none}.pp{padding:20px}.mp .ex{display:none}
+}
+</style>
+</head>
+<body>
+<div id="home"></div>
+<div id="tour" class="dark" hidden></div>
+<div id="view" class="dark" hidden><header class="mp"><div class="in"><img src="metapilot.svg" alt="메타파일럿"><img src="elics.png" alt="엘릭스"><p id="vt"></p><a class="r" href="#board">전체 차시로</a></div></header></div>
+
+<script>
+{
+/* ═══════════════════════════════════════════════════════════════
+   1. 과정마다 바꾸는 곳. 현황은 여기서 손으로 고칩니다.
+   단계: 0 원고 기다림, 1 원고 접수, 2 원고 분석, 3 교수설계, 4 연출, 5 기획안 완성
+   완성된 차시는 기획안 파일(plan-번호.html)을 함께 넣고 파일 이름을 적습니다.
+   ═══════════════════════════════════════════════════════════════ */
+const 과정 = {
+  제작사: "메타파일럿",
+  로고: "metapilot.svg", // 흰 글자 로고라 남색 바탕에만 씁니다
+  로고2: "elics.png",
+  문구: "콘텐츠 기획 및 교수설계, 연출",
+  안내: "예시 화면입니다. 과정과 차시, 진행 현황은 모두 구성을 보여 드리려고 만든 가상의 내용입니다.",
+  이름: "생활 속 통계",
+  첫줄: ["원고가", "장면이", "되기까지"],
+  소개: "교수님의 글이 어떤 강의 영상이 되는지, 왜 그렇게 만드는지 차시마다 보여 드립니다.",
+  기준일: "2027년 1월 2일 기준",
+  주차: [ // [차시 이름, 단계, 지금 하는 일, 기획안 파일]
+    [["통계로 묻는 법", 4, "연출 정하는 중"], ["자료 모으기", 3, "방법 고르는 중"], ["표본으로 전체를 짐작하기", 5, "확인 기다림", "plan-3.html"]],
+    [["평균과 중앙값", 2, "읽는 중"], ["흩어진 정도", 2, "읽는 중"], ["그래프 읽기", 1, "원고 받음"]],
+    [["확률의 감각", 1, "원고 받음"], ["우연히 함께 변하는 것", 0, "원고 대기"], ["원인과 결과", 0, "원고 대기"]],
+    [["오차 범위 읽기", 0, "원고 대기"], ["설문 문항 살피기", 0, "원고 대기"], ["뉴스 속 통계", 0, "원고 대기"]],
+  ],
+  필요: [ // [차시, 내용, 기획안으로 갈 차시 번호(없으면 0), 오른쪽 글]
+    ["3차시", "기획안을 보시고 확인 사항 6가지를 정해 주세요", 3, "기획안 보기"],
+    ["8~12차시", "원고를 기다리고 있습니다", 0, "원고 5편"],
+  ],
+  단계: [ // [이름, 하는 일, 담당자가 보게 되는 것]
+    ["원고 접수", "교수님의 원고를 받아 빠진 쪽이나 그림이 없는지 봅니다.", "받은 원고 목록"],
+    ["원고 분석", "끝까지 읽고 어려운 대목과 비어 있는 대목을 찾습니다.", "교수님께 여쭐 것"],
+    ["교수설계", "내용의 성격에 맞는 가르치는 방법을 고릅니다.", "방법과 고른 이유"],
+    ["연출", "그 방법이 잘 드러나는 화면을 정합니다.", "장면 스케치"],
+    ["기획안", "근거와 함께 한 장으로 정리해 확인을 받습니다.", "차시 기획안"],
+  ],
+};
+
+/* 기획 과정 따라가기(시연용). 미리 준비한 가상 원고 한 편이 단계마다 어떻게 바뀌는지 보여 줍니다.
+   원고 줄: [대목 번호, 글, 분석에서 붙는 표시, 확인이 필요한 표시인가] */
+const 따라가기 = {
+  차시: 3, 안내: "미리 준비한 가상 원고로 보여 드리는 예시입니다. 이 화면에서 실제로 분석이 이루어지지는 않습니다.",
+  원고: ["3차시. 표본으로 전체를 짐작하기",
+    [[0, "#학습목표"], [0, "표본조사의 개념을 설명할 수 있다."], [0, "표본오차와 비표본오차를 구별할 수 있다."], [5, "여론조사 결과를 보고 신뢰할 만한지 판단할 수 있다.", "본문에 없음", 1],
+    [0, "#1. 표본조사란"], [1, "표본조사란 모집단의 일부를 뽑아 조사하고 그 결과로 전체의 특성을 추정하는 방법이다."], [2, "국이 짠지 알아보려고 국을 다 마실 필요는 없다. 잘 저은 뒤 한 숟가락이면 된다."], [3, "표본은 클수록 좋다. 표본이 크면 결과는 전체와 같아진다.", "흔한 오해"],
+    [0, "#2. 표본오차와 비표본오차"], [3, "표본을 늘리면 표본오차는 줄어든다. 비표본오차는 줄어들지 않는다.", "가장 어려움"], [3, "표본을 네 배로 늘리면 표본오차는 4분의 1로 줄어든다.", "계산 확인", 1],
+    [0, "#3. 1936년 리터러리 다이제스트의 실패"], [4, "240만 명의 응답을 모아 랜든의 승리를 예측했다. 결과는 루스벨트의 압승이었다.", "이유 없음", 1]]],
+  장: [
+    { 제목: "원고 한 편이 도착했습니다", 글: "교수님의 원고를 그대로 받습니다. 표와 메모까지 빠진 것이 없는지 먼저 확인합니다.", 목록: [["받은 것", "본문, 표 1개, 교수님 메모 1개"], ["아직 모르는 것", "누가 보는지, 몇 분짜리인지, 어디에 공개하는지"]] },
+    { 제목: "끝까지 읽고, 어려운 곳과 빈 곳을 찾습니다", 글: "원고를 다섯 대목으로 나눠 읽었습니다.", 목록: [["가장 어려운 곳은 한 군데", "두 가지 오차. 떠올릴 것이 가장 많고 상식과도 부딪힙니다"], ["내용이 더 필요한 곳은 두 군데", "1936년에 실패한 이유, 여론조사를 판단하는 방법"], ["고치지 않고 여쭐 것", "‘4분의 1’은 계산해 보면 ‘2분의 1’이 됩니다"]] },
+    { 제목: "이 대목에 맞는 가르치는 방법을 고릅니다", 글: "‘표본은 클수록 좋다’는 누구나 그렇게 믿기 쉬운 말입니다. 그래서 믿음부터 다룹니다.", 목록: [["오개념 반박형", "흔한 생각을 먼저 꺼내고, 왜 절반만 맞는지 밝힙니다", 1], ["설명형", "정의부터 차례로. 자기 생각이 틀렸다는 것을 알아차릴 기회가 없습니다", 0], ["문제 먼저형", "먼저 풀게 하고 설명. 두 오차의 이름도 처음 듣는 학습자에게는 막막할 수 있습니다", 0]] },
+    { 제목: "그 방법이 눈에 보이는 화면을 정합니다", 글: "조건이 하나만 다른 두 조사를 나란히 놓습니다. 둘 다 400명에게 물었습니다.", 그림: 1, 목록: [["쌍둥이 장면", "많이 물어도 한쪽은 틀린 곳에 모이는 것을 직접 발견합니다", 1], ["오답 세계", "틀린 생각이 맞는 세상을 그려 보기. 절반은 맞는 생각이라 새 오해가 생길 수 있습니다", 0]] },
+    { 제목: "세 조각이 맞춰져 기획안이 됩니다", 글: "나머지 대목도 같은 방식으로 정하고, 고른 이유와 근거, 확인받을 것까지 한 장에 담습니다.", 끝: "완성된 기획안 열기" },
+  ],
+};
+
+
+/* ═══════════════ 2. 화면 만들기 ═══════════════ */
+const P = 과정, 전체 = P.주차.flat().map((x, i) => ({ 번호: i + 1, 이름: x[0], 단계: x[1], 글: x[2], 파일: x[3] }));
+const 완성 = 전체.filter(x => x.파일), $ = i => document.getElementById(i), 고요 = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const 난수 = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+const 종 = r => Math.max(-1.9, Math.min(1.9, Math.sqrt(-2 * Math.log(r() + 1e-9)) * Math.cos(6.2832 * r())));
+const 고리 = (cx, cy, R, off, sd, 색, 점) => { const r = 난수(11); let o = 색.map((c, i) => `<circle cx="${cx}" cy="${cy}" r="${(R * (1 - i * .25)).toFixed(1)}" fill="${c}"/>`).join(""); for (let i = 0; i < 30; i++) o += `<circle cx="${(cx + off + 종(r) * sd).toFixed(1)}" cy="${(cy - off * .55 + 종(r) * sd).toFixed(1)}" r="${점}" fill="#ffd43b"/>`; return o + `<path d="M${cx - 점 * 2} ${cy}h${점 * 4}M${cx} ${cy - 점 * 2}v${점 * 4}" stroke="#fff" stroke-width="${점 * .75}" stroke-linecap="round"/>` };
+const 남 = ["#16285a", "#1d3474", "#264290", "#3050ad"], 파 = ["#4d68ff", "#6079ff", "#778dff", "#92a4ff"];
+const 레일 = n => `<div class="rail">${P.단계.map((s, i) => `<a href="#tour-${i + 1}"${n ? (i + 1 === n ? ' class="on" aria-current="step"' : i + 1 < n ? ' class="past"' : "") : ""}>${s[0]}</a>`).join("")}</div>`;
+const 로고줄 = 오른 => `<header class="mp"><div class="in"><img src="${P.로고}" alt="${P.제작사}"><img src="${P.로고2}" alt="엘릭스"><p>${P.문구}</p>${오른}</div></header>`;
+
+$("home").innerHTML = `
+<div class="hero dark">${로고줄('<span class="r ex">시연용 예시</span>')}
+<div class="in stage" style="width:100%"><div class="l"><h1>${P.첫줄.join("<br>")}</h1><p class="sub">${P.소개}</p><p class="go"><a class="pill" href="#tour-1">기획 과정 따라가기</a><a class="pill ghost" href="#board">차시별 현황</a></p></div><canvas id="cv" role="img" aria-label="원고의 글자들이 흩어졌다가 강의 영상의 한 장면으로 모이는 움직임"></canvas></div>
+<div class="in" style="width:100%">${레일(0)}</div></div>
+<main class="zoom"><section class="now" id="board"><div class="in"><div class="top"><div><p class="lead" style="margin:0 0 10px">${P.이름}, ${P.주차.length}주 ${전체.length}차시</p><h2>${전체.length}차시 중 ${완성.length}개는 기획안이 나왔고, ${전체.filter(x => x.단계 && !x.파일).length}개를 기획하고 있습니다</h2></div>
+<ul class="need">${P.필요.map(n => { const s = `<b>${n[0]}</b><span>${n[1]}</span><span>${n[3]}</span>`; return `<li>${n[2] ? `<a href="#plan-${n[2]}">${s}</a>` : `<div>${s}</div>`}</li>` }).join("")}</ul></div>
+<div class="chart"><div class="ax" aria-hidden="true"><div>${P.단계.map(s => `<span>${s[0]}</span>`).join("")}</div></div>${P.주차.map((w, i) => { const a = P.주차.slice(0, i).flat().length; return `<div class="wk">${w.map((_, j) => { const x = 전체[a + j], q = x.단계 * 20; return `<div class="ls${x.파일 ? " ok" : ""}"><span class="w">${j ? "" : i + 1 + "주"}</span><h3><i>${x.번호}차시</i>${x.이름}</h3><div class="tr">${x.파일 ? `<a class="big" href="#plan-${x.번호}"><svg viewBox="0 0 200 200" aria-hidden="true">${고리(100, 100, 98, 34, 13, 파, 4.5)}</svg><b>${x.글}</b><span>기획안 보기</span></a>` : x.단계 ? `<div class="ba" style="width:${q}%"></div><small style="left:${q}%">${x.글}</small>` : `<div class="dot"></div><small>${x.글}</small>`}</div></div>` }).join("")}</div>` }).join("")}</div>
+<p class="lead" style="font-size:15px">${P.기준일}. ${P.안내}</p></div></section>
+<section class="end dark"><div class="in"><h2>원고 한 편이 기획안이 되는 길을 보여 드립니다</h2><p class="go"><a class="pill" href="#tour-1">기획 과정 따라가기</a></p><small>${P.제작사} · ${P.문구}</small></div></section></main>`;
+
+/* 첫 화면 움직임: 실제 원고의 글자가 원고 → 분석 → 교수설계 → 연출 → 기획안의 모양으로 모입니다 */
+const 글자 = (() => { const t = 따라가기.원고[1].filter(l => l[1][0] !== "#").map(l => [l[1].replace(/\s/g, " "), l[0] === 3]); const a = []; t.forEach(([s, h], 줄) => [...s].forEach((c, 칸) => c !== " " && a.push({ c, h, 줄, 칸 }))); return a })();
+const cv = $("cv"), g = cv.getContext("2d"); let W, H, 장 = [], 장면 = 0, 앞장면 = 0, 바뀐 = 0, 이전 = null;
+const 배치 = () => {
+  const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; if (!W) return; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
+  const N = 글자.length, r = 난수(5), hN = 글자.filter(x => x.h).length;
+  // 1, 2 원고: 줄을 나눠 적는다
+  const fs = Math.max(11, Math.min(W / 30, H / 23)), 폭 = W * .9 / fs - 1; let y = 0, x = 0, 앞 = -1; const 너비 = c => /[가-힣]/.test(c) ? .9 : /[0-9]/.test(c) ? .62 : .36; const 글 = 글자.map((q, i) => { if (q.줄 !== 앞) { y += 앞 < 0 ? 0 : 1.32; x = 0; 앞 = q.줄; q.시작 = q.칸 } if (x >= 폭) { x = 0; y++ } const w = 너비(q.c), p = { x: x + w / 2, y }; x += w + (글자[i + 1]?.칸 - q.칸 > 1 ? .3 : 0); return p });
+  const 줄높이 = Math.min(fs * 1.62, H * .94 / (y + 1)), 위 = (H - 줄높이 * y) / 2, A = 글.map((p, i) => ({ x: W * .03 + p.x * fs, y: 위 + p.y * 줄높이, s: fs, a: 1, d: 0 })), B = A.map((p, i) => ({ ...p, a: 글자[i].h ? 1 : .24, s: 글자[i].h ? fs * 1.06 : fs, k: 글자[i].h }));
+  // 3 교수설계: 두 무리로 나란히. 4 연출: 글자가 과녁의 고리가 되고, 핵심 문장은 점이 된다
+  const R = Math.min(W * .235, H * .4), cy = H * .5, cx = [W * .25, W * .75], 밖 = N - hN, C = [], E = [], 반 = Math.ceil(밖 / 2), 열 = Math.ceil(Math.sqrt(반)); let o = 0, h = 0;
+  const 고리들 = [1, .76, .52, .28], 합 = 고리들.reduce((a, b) => a + b), 자리 = []; 고리들.forEach((k, i) => { const n = i === 3 ? 반 - 자리.length : Math.round(반 * k / 합); for (let j = 0; j < n; j++) 자리.push([k, j / n * 6.2832]) });
+  글자.forEach((q, i) => {
+    if (q.h) { const s = h % 2, 벗 = s ? R * .36 : 0; C.push({ x: cx[s] + ((h >> 1) % 7 - 3) * fs * 1.25, y: cy + (Math.floor((h >> 1) / 7) - 2.5) * fs * 1.5, s: fs * 1.15, a: 1, k: 1 }); E.push({ x: cx[s] + 벗 + 종(r) * R * .15, y: cy - 벗 * .6 + 종(r) * R * .15, s: fs, a: 1, k: 1, dot: Math.max(3.5, R * .032) }); h++ }
+    else { const s = o % 2, n = o >> 1, [k, t] = 자리[n % 자리.length], 각 = n / 반 * 4 | 0, 변 = (n / 반 * 4) % 1 * 2 - 1, L = R * (n % 2 ? 1 : .84); C.push({ x: cx[s] + [변, 1, -변, -1][각] * L, y: cy + [-1, 변, 1, -변][각] * L, s: fs * .82, a: .6 }); E.push({ x: cx[s] + Math.cos(t) * R * k, y: cy + Math.sin(t) * R * k, s: fs * (.55 + k * .3), a: .4 + k * .4, rot: t + 1.5708 }); o++ }
+  });
+  const F = E.map(p => ({ ...p, x: W / 2 + (p.x - W / 2) * .82, y: cy + (p.y - cy) * .82 - H * .03, s: p.s * .85, dot: p.dot && p.dot * .9 }));
+  장 = [A, B, C, E, F]; if (!이전) 이전 = A.map(p => ({ ...p }));
+};
+const 섞 = (a, b, t) => a + (b - a) * t;
+const 그리기 = 때 => {
+  const 간 = 고요 ? 9e9 : 때 - 바뀐, 목 = 장[장면]; if (!목) return; g.clearRect(0, 0, W, H);
+  const 판 = 장면 > 2 ? (장면 === 4 ? 1 : Math.max(0, Math.min(1, (간 - 300) / 900))) : 장면 ? 0 : 앞장면 === 4 ? Math.max(0, 1 - 간 / 500) : 0, 줄 = 장면 === 4 || 앞장면 === 4 && !장면 ? 장면 ? Math.min(1, 간 / 900) : 1 : 0;
+  if (판 > 0) [.25, .75].forEach(q => { const 반지름 = Math.min(W * .235, H * .4) * 1.09 * (1 - .18 * 줄), x = W / 2 + (q - .5) * W * (1 - .18 * 줄), y = H * (.5 - .03 * 줄); ["#14255a", "#1c3478", "#26449a", "#3156bd"].forEach((c, i) => { g.globalAlpha = 판; g.fillStyle = c; g.beginPath(); g.arc(x, y, 반지름 * (1 - i * .25) * (.8 + .2 * 판), 0, 7); g.fill() }) }); g.textAlign = "center"; g.textBaseline = "middle"; let 다 = true; const 지금 = [];
+  목.forEach((b, i) => {
+    const a = 이전[i] || b, 늦 = (i * 37 % 100) * 3.5, u = Math.max(0, Math.min(1, (간 - 늦) / 950)), t = u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; if (u < 1) 다 = false;
+    const 휨 = Math.sin(t * 3.1416) * ((i * 53 % 100) - 50) * 1.1, x = 섞(a.x, b.x, t) + 휨, y = 섞(a.y, b.y, t) - 휨 * .6, s = 섞(a.s, b.s, t), al = 섞(a.a, b.a, t), rot = 섞(a.rot || 0, b.rot || 0, t), k = b.k ? t > .4 || a.k : a.k && t < .4, dot = b.dot ? 섞(a.dot || 0, b.dot, t) : (a.dot || 0) * (1 - t);
+    지금.push({ x, y, s, a: al, rot, k, dot }); g.globalAlpha = al; g.fillStyle = k ? "#ffd43b" : "#dfe7ff";
+    if (dot > 1.2) { g.beginPath(); g.arc(x, y, dot, 0, 7); g.fill() }
+    const 글a = b.dot ? 1 - t : a.dot ? t : 1; if (글a > .02) { g.globalAlpha = al * 글a; g.font = `${k ? 800 : 400} ${s.toFixed(1)}px Paperlogy, sans-serif`; g.save(); g.translate(x, y); if (rot) g.rotate(rot); g.fillText(글자[i].c, 0, 0); g.restore() }
+  });
+  const 나 = Math.max(0, Math.min(1, (간 - 900) / 700)); 그리기.지금 = 지금;
+  if (장면 > 2 && 나) { g.globalAlpha = 나; g.fillStyle = "#fff"; [.25, .75].forEach(q => { const x = 장면 === 4 ? W / 2 + (q - .5) * W * .82 : W * q, y = H * (장면 === 4 ? .47 : .5); g.fillRect(x - 9, y - 1.75, 18, 3.5); g.fillRect(x - 1.75, y - 9, 3.5, 18) }) }
+  if (장면 === 4 && 나) { const w = W * .97, h = H * .9, x = (W - w) / 2, y = (H - h) / 2; g.globalAlpha = 나; g.strokeStyle = "#ffffffb8"; g.lineWidth = 2; g.beginPath(); g.roundRect(x, y, w, h, 22); g.stroke(); g.fillStyle = "#ffffff59"; g.fillRect(x + 26, y + h - 30, w - 52, 4); g.fillStyle = "#ffd43b"; g.fillRect(x + 26, y + h - 30, (w - 52) * Math.min(1, 간 / 3600), 4); 다 = false }
+  g.globalAlpha = 1; return 다;
+};
+const 줄이름 = document.querySelectorAll(".hero .rail a");
+const 넘기기 = (n, 때) => { 이전 = 그리기.지금 || 이전; 앞장면 = 장면; 장면 = n; 바뀐 = 때; 줄이름.forEach((a, i) => { a.className = i === n ? "on" : i < n ? "past" : "" }) };
+const 돌리기 = 때 => { if (!$("home").hidden && scrollY < innerHeight) { if (때 - 바뀐 > 3700) 넘기기((장면 + 1) % 5, 때); 그리기(때) } requestAnimationFrame(돌리기) };
+const 시작 = () => { 배치(); if (고요) { 넘기기(3, 0); 그리기(0) } else requestAnimationFrame(t => { 넘기기(0, t); 돌리기(t) }) };
+Promise.race([Promise.all([document.fonts.load('800 20px Paperlogy', "가"), document.fonts.load('400 20px Paperlogy', "가")]), new Promise(r => setTimeout(r, 2500))]).catch(() => 0).then(시작);
+const 크기 = new ResizeObserver(() => { if (장.length && cv.clientWidth && (cv.clientWidth !== W || cv.clientHeight !== H)) { 배치(); 이전 = 장[장면].map(p => ({ ...p })); 그리기.지금 = null; if (고요) 그리기(0) } }); 크기.observe(cv);
+
+/* 기획 과정 따라가기 */
+const 스케치 = `<svg class="sk" viewBox="0 0 520 250" role="img" aria-label="왼쪽 과녁은 점이 가운데에, 오른쪽 과녁은 벗어난 곳에 모인 장면" fill="#fff" font-weight="600" text-anchor="middle" font-size="17"><text x="140" y="32">모두가 답한 조사</text><text x="380" y="32">일부가 답하지 않은 조사</text>${고리(140, 142, 92, 0, 15, 남, 4.5)}${고리(380, 142, 92, 36, 15, 남, 4.5)}</svg>`;
+const 원고지 = (n, 줄임) => `<div class="pp${n > 2 && !줄임 ? " fo" : ""}"><h3>${따라가기.원고[0]} (발췌)</h3>${따라가기.원고[1].filter(l => !줄임 || l[0] === 3).map(([k, t, e, w]) => t[0] === "#" ? `<h4>${t.slice(1)}</h4>` : `<p class="${n > 1 && k === 3 ? "hi" : n === 2 && k > 3 ? "lo" : ""}"><span>${t}</span>${n === 2 && e ? `<em${w ? ' class="w"' : ""}>${e}</em>` : ""}</p>`).join("")}</div>`;
+const 부채 = `<div class="fan" role="img" aria-label="원고, 교수설계, 연출 세 장이 겹쳐 기획안이 되는 그림"><div><small>원고 분석</small>가장 어려운 두 가지 오차</div><div><small>교수설계</small>오개념 반박형</div><div><svg viewBox="0 0 200 200">${고리(100, 100, 98, 34, 13, 파, 4.5)}</svg><span><small>연출</small>쌍둥이 장면</span></div></div>`;
+const 따라 = n => {
+  const c = 따라가기.장[n - 1], 끝 = n === 따라가기.장.length, 계획 = "#plan-" + 따라가기.차시;
+  $("tour").innerHTML = `${로고줄('<a class="r" href="#board">전체 차시로</a>')}
+  <div class="desk"><div><div class="${n === 1 ? "new" : n === 2 ? "mark" : ""}">${끝 ? 부채 : 원고지(n, c.그림)}${c.그림 ? 스케치 : ""}</div><div class="say"><h2>${c.제목}</h2><p>${c.글}</p>${c.목록 ? `<ul>${c.목록.map(l => `<li${l[2] === 1 ? ' class="yes"' : l[2] === 0 ? ' class="no"' : ""}>${l[2] === 1 ? "<i>고른 방법</i>" : ""}<b>${l[0]}</b>${l[1]}</li>`).join("")}</ul>` : ""}${끝 ? `<a class="pill" href="${계획}">${c.끝}</a>` : ""}<p class="s">${따라가기.안내}</p></div></div></div>
+  <nav class="steps" aria-label="기획 과정"><div class="in">${레일(n)}<a class="pill nx" href="${끝 ? 계획 : "#tour-" + (n + 1)}">${끝 ? "기획안 열기" : "다음"}</a></div></nav>`;
+};
+addEventListener("keydown", e => { // 발표할 때: 좌우 화살표로 단계를 넘깁니다
+  const n = +(location.hash.match(/^#tour-([1-5])$/) || [])[1], d = { ArrowLeft: -1, ArrowRight: 1, PageUp: -1, PageDown: 1 }[e.key];
+  if (!n || !d || n + d < 1) return; e.preventDefault(); location.hash = n + d > 따라가기.장.length ? "plan-" + 따라가기.차시 : "tour-" + (n + d);
+});
+
+/* 메인, 따라가기, 기획안 사이를 오가기 */
+const 틀 = document.createElement("iframe"); let 위치 = 0;
+const 이동 = () => {
+  const h = location.hash.slice(1), x = 완성.find(l => h === "plan-" + l.번호), 걸음 = +(h.match(/^tour-([1-5])$/) || [])[1], 열림 = $("home").hidden;
+  if ((x || 걸음) && !열림) 위치 = scrollY;
+  $("home").hidden = !!(x || 걸음); $("tour").hidden = !걸음; $("view").hidden = !x;
+  if (걸음) { 따라(걸음); $("tour").querySelector(".nx").focus({ preventScroll: true }) }
+  else if (x) {
+    틀.title = `${x.번호}차시 기획안`; $("vt").textContent = `${x.번호}차시 기획안`;
+    if (틀.getAttribute("src") !== x.파일 + "#in") 틀.src = x.파일 + "#in"; if (!틀.isConnected) $("view").append(틀); 틀.focus();
+  } else if (열림 && 위치 > 200 && h === "board") scrollTo({ top: 위치, behavior: "instant" });
+  else if (h && $(h)) $(h).scrollIntoView();
+};
+addEventListener("hashchange", 이동); 이동();
+// 눌렀을 때 바로 열리도록 첫 기획안을 미리 불러 둡니다
+if (완성[0] && !틀.isConnected) addEventListener("load", () => { if (!틀.isConnected) { 틀.src = 완성[0].파일 + "#in"; $("view").append(틀) } });
+}
+</script>
+</body>
+</html>

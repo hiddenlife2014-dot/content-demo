@@ -1,0 +1,26 @@
+/* 메인과 기획안이 함께 쓰는 글꼴, 색, 로고 줄 */
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(fonts/Paperlogy-4Regular.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(fonts/Paperlogy-6SemiBold.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(fonts/Paperlogy-8ExtraBold.woff2) format("woff2")}
+:root{color-scheme:only light;--night:#081126;--deep:#0f1d3d;--ink:#101a33;--sub:#56617c;--line:#dde2ee;--mist:#f1f3fa;--pale:#e4e9ff;--blue:#3d5afe;--sky:#8ec0ff;--sun:#ffd43b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.65 Paperlogy,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.015em;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3,b{font-weight:800}h1,h2{letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:clamp(34px,4.6vw,64px);line-height:1.14}h3{letter-spacing:-.03em;line-height:1.35}
+a{color:inherit}button{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.dark,.dark :focus-visible{outline-color:var(--sun)}
+.in{max-width:1360px;margin:auto;padding-inline:clamp(18px,4.5vw,64px)}
+.lead{font-size:clamp(17px,1.4vw,20px);color:var(--sub);max-width:36em;margin-top:18px}
+small{font-size:14px;line-height:1.5}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:99px;background:#fff;color:var(--night);font-weight:800;text-decoration:none;border:0;transition:transform .2s}.pill:hover{transform:translateY(-2px)}
+.pill.ghost{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff5c;font-weight:600}
+.mp{color:#fff}.mp .in{display:flex;align-items:center;gap:20px;min-height:76px}.mp img{display:block;height:36px;width:auto;flex:none}
+.mp img+img{height:27px;margin-left:4px}
+.mp p{padding-left:20px;border-left:1px solid #ffffff4d;font-size:17px;line-height:1.35;font-weight:600}
+.mp .r{margin-left:auto;flex:none;font-size:14px;font-weight:600;text-decoration:none}.mp a.r{display:flex;align-items:center;min-height:44px;padding-inline:18px;border-radius:99px;background:#ffffff1f}
+@media(max-width:640px){.mp .in{gap:11px;min-height:64px}.mp img{height:23px}.mp img+img{height:18px;margin-left:0}.mp p{padding-left:11px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:1800px){.zoom{zoom:1.22}.in{max-width:1660px;padding-inline:78px}.zoom .in{max-width:1360px;padding-inline:64px}.mp img{height:42px}.mp img+img{height:32px}.mp p{font-size:20px}}
