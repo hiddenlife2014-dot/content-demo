@@ -21,7 +21,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .top{background:var(--navy);color:#fff}
 .top>div,main{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
 .top>div{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:14px}
-.top .mp{flex:none;height:28px;width:auto;display:block}.top h1{font-size:clamp(20px,2.6vw,28px);line-height:1.2;margin:0;flex:1 1 260px}
+.top .mp{flex:none;height:28px;width:auto;display:block}.top .lg{flex:none;display:flex;align-items:center;gap:14px}.top .ex{box-sizing:content-box;padding-left:14px;border-left:1px solid #ffffff59}.top h1{font-size:clamp(20px,2.6vw,28px);line-height:1.2;margin:0;flex:1 1 260px}
 .top button{background:#ffffff1c;border-color:#ffffff40;color:#fff}
 main{padding-block:22px 60px;display:grid;gap:16px}
 .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}

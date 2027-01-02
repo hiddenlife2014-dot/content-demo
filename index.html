@@ -33,7 +33,7 @@ label.f{display:block;font-size:14px;font-weight:600;color:var(--sub)}label.f>*{
 .in{max-width:1480px;margin:0 auto;padding:0 32px}
 .bar{display:flex;align-items:center;gap:18px;min-height:70px}
 .badge{flex:none;white-space:nowrap;border:2px solid #fff;padding:1px 9px;font-weight:800;font-size:18px;letter-spacing:.02em}
-.mp{flex:none;height:26px;width:auto;display:block}.bar h1{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.proj{color:#A9B6CE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mp{flex:none;height:26px;width:auto;display:block}.ex{box-sizing:content-box;padding-left:16px;border-left:1px solid #ffffff59}.bar h1{font-size:21px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.proj{color:#A9B6CE;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .right{margin-left:auto;display:flex;align-items:center;gap:16px;white-space:nowrap}.sync{color:#C6D0E2;font-size:15px;display:flex;align-items:center;gap:9px}
 .dot{width:10px;height:10px;border-radius:50%;background:#3CCB6C;flex:none}.dot.off{background:#FFB020}
 .who{flex:none;background:var(--navy2);border:0;color:#fff;border-radius:9px;min-height:40px;padding:0 15px;font-weight:600;font-size:15px}
@@ -115,6 +115,7 @@ table{width:100%;border-collapse:collapse}th{font-size:14px;color:var(--sub);fon
  .todo1{grid-template-columns:62px minmax(0,1fr)}.todo1>:nth-child(3){grid-column:2;justify-self:start}.lg1{grid-template-columns:1fr auto;gap:4px 12px}.lg1>:nth-child(2){grid-column:1/-1;order:3}.aib{flex-wrap:wrap;gap:8px 12px}.aib span:nth-child(2){flex:1 1 100%;order:3}
 }
 
+@media(max-width:1080px){.sync span{display:none}}
 @media(max-width:1240px){.two{grid-template-columns:1fr}.vw{grid-template-columns:minmax(0,1fr) 360px}.proj{display:none}}
 @media(max-width:860px){
  body{padding-bottom:78px}.mp{display:none}.in,main{padding-left:18px;padding-right:18px}main{padding-top:22px}h1{font-size:24px}.bar{min-height:60px;gap:12px}.bar h1{font-size:18px}.badge{font-size:15px}.sync span{display:none}.who{max-width:112px;padding:0 12px;overflow:hidden;text-overflow:ellipsis}
@@ -129,7 +130,7 @@ table{width:100%;border-collapse:collapse}th{font-size:14px;color:var(--sub);fon
 }
 </style></head><body>
 <div id="demo"></div>
-<header class="top" id="top" hidden><div class="in"><div class="bar"><span class="badge" id="badge"></span><h1 id="title"></h1><span class="proj" id="proj"></span><div class="right"><img class="mp" src="metapilot.svg" alt="AI 에이전트 메타파일럿" width="120" height="26"><span class="sync" id="sync"></span><button class="who" data-a="me" id="who"></button></div></div><nav class="tabs" id="tabs" aria-label="메뉴"></nav></div></header>
+<header class="top" id="top" hidden><div class="in"><div class="bar"><span class="badge" id="badge"></span><h1 id="title"></h1><span class="proj" id="proj"></span><div class="right"><img class="mp" src="metapilot.svg" alt="AI 에이전트 메타파일럿" width="120" height="26"><img class="mp ex" src="elics.png" alt="엘릭스" width="61" height="26"><span class="sync" id="sync"></span><button class="who" data-a="me" id="who"></button></div></div><nav class="tabs" id="tabs" aria-label="메뉴"></nav></div></header>
 <main id="app"><div class="wait"><div class="spin"></div>불러오는 중입니다</div></main>
 <dialog id="side" aria-label="주차 자세히"></dialog><dialog id="view" aria-label="파일 보기"></dialog><dialog id="pop"></dialog>
 <div id="toast" role="status"></div>
