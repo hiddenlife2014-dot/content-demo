@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>차시 기획안 예시</title>
-<meta name="claude:search" content="온라인 강의 한 차시의 교수설계·연출 기획안을 고객사 담당자에게 보여 주는 페이지. 원고 분석, 가르치는 방법, 화면 연출, 그렇게 정한 이유와 근거, 확인받을 사항을 한 장에서 읽고 핵심 장면을 넘겨 본다. 파란 바탕에 큰 과녁과 노란 점이 있는 제안서, 스토리보드 미리보기.">
+<meta name="claude:search" content="온라인 강의 한 차시의 교수설계·연출 기획안을 고객사 담당자에게 보여 주는 페이지. 자료 분석, 가르치는 방법, 화면 연출, 그렇게 정한 이유와 근거, 확인받을 사항을 한 장에서 읽고 핵심 장면을 넘겨 본다. 파란 바탕에 큰 과녁과 노란 점이 있는 제안서, 스토리보드 미리보기.">
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" href="data:,">
 <link rel="preload" href="fonts/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -165,7 +165,7 @@ const 기획 = {
 
   이유: {
     제목: "왜 이렇게 정했는지 말씀드립니다",
-    설명: "원고에서 본 이유, 연구에서 확인된 것, 그 연구로 말할 수 없는 것을 나눠 적었습니다. 동그라미는 그 선택을 받치는 연구가 얼마나 탄탄한지에 대한 저희의 판단입니다.",
+    설명: "자료에서 본 이유, 연구에서 확인된 것, 그 연구로 말할 수 없는 것을 나눠 적었습니다. 동그라미는 그 선택을 받치는 연구가 얼마나 탄탄한지에 대한 저희의 판단입니다.",
     // [결정, 탄탄함 1~3, 탄탄함 설명, 원고, 연구, 한계, 대신 검토한 방법, [[출처, 주소]...]]
     결정: [
       ["특화영상은 한 편만 만듭니다", 1, "참고할 연구가 적습니다", "다섯 대목 중 한꺼번에 떠올릴 것이 가장 많고, 움직임으로 보면 쉬워지고, 뒤의 두 대목에서 다시 쓰이는 곳은 ‘두 가지 오차’뿐입니다.", "온라인 경영통계 수업에서 같은 내용을 공들인 영상과 평소 강의 화면으로 나눠 보여 준 실험이 있습니다. 시험과 과제 점수, 시청 비율 모두 뚜렷한 차이가 없었습니다.", "학생 70여 명, 영상 한 편의 결과입니다. 어느 대목을 몇 편 만들지는 연구가 정해 준 것이 아니라 저희의 제안입니다.", "모든 대목을 특화영상으로 만들기. 화려함만으로 이해가 는다는 근거가 약해, 꼭 필요한 곳에 제작 역량을 모았습니다.", [["영상 제작 품질과 학습 성과 실험, Journal of Educators Online", "https://files.eric.ed.gov/fulltext/EJ1462252.pdf"]]],
@@ -182,7 +182,7 @@ const 기획 = {
     // [누가, 먼저 여부, 질문, 이유, [선택지]]
     항목: [
       ["교수님", true, "표본을 네 배로 늘리면 오차는 얼마나 줄어드나요?", "원고에는 ‘4분의 1’로 적혀 있는데, 바로 앞 문장의 관계로 계산하면 ‘2분의 1’이 됩니다. 특화영상의 핵심 장면에 들어갑니다.", ["2분의 1로 고침", "다른 뜻이 있음"]],
-      ["교수님", true, "여론조사를 판단하는 방법을 더해 주실 수 있나요?", "학습목표에는 있지만 본문에 없습니다. 마지막 대목의 내용이 됩니다.", ["확인할 항목과 사례를 보강", "이 목표를 뺌"]],
+      ["교수님", true, "여론조사를 판단하는 방법을 다룬 자료가 있으신가요?", "학습목표에는 있지만 본문에 없습니다. 마지막 대목의 내용이 됩니다.", ["참고할 자료를 전달", "이 목표를 뺌"]],
       ["교수님", true, "1936년 조사가 실패한 원인을 어떻게 설명할까요?", "연구마다 설명이 달라, 강의에서 택할 관점이 필요합니다.", ["조사 대상이 치우침", "답하지 않은 사람이 많음", "두 설명을 모두 소개"]],
       ["교수님", false, "확인문제를 더 만들까요?", "지금 문제는 용어만 묻습니다.", ["교수님이 추가", "제작팀 초안을 검토"]],
       ["교수님", false, "‘최근 조사에 따르면’의 출처가 있나요?", "출처를 밝힐 수 없으면 화면에 쓰지 않습니다.", ["출처를 전달", "문장을 뺌"]],
@@ -243,7 +243,7 @@ const 아는 = 자리.filter((_, i) => 대목[i][1]), 난이 = ["보강 뒤 판�
 document.getElementById("page").innerHTML = `
 <header id="hero" class="dark">${안 ? "" : `<div class="mp"><div class="in"><img src="${D.로고}" alt="${D.제작사}"><img src="${D.로고2}" alt="엘릭스"><p>${D.문구}</p></div></div>`}${첫그림()}
 <div class="in"><div class="po"><p class="k">${D.차시}</p><h1>${D.제목}</h1><p class="big">${D.결론}</p><p class="go"><a class="pill" href="#scene">핵심 장면 보기</a><a class="pill ghost" href="#ask">정해 주실 것</a></p><p class="dl">${D.내려받기.파일.map(f => `<a ${받기(f)}>${화살}${f[0]} 내려받기</a>`).join("")}</p><p class="ex">${D.안내}</p></div></div></header>
-<nav class="dark" aria-label="페이지 안 이동"><div class="in"><a href="#read">원고 분석</a><a href="#plan">교수설계와 연출</a><a href="#scene">핵심 장면</a><a href="#why">이렇게 정한 이유</a><a href="#ask">확인 사항</a></div></nav>
+<nav class="dark" aria-label="페이지 안 이동"><div class="in"><a href="#read">자료 분석</a><a href="#plan">교수설계와 연출</a><a href="#scene">핵심 장면</a><a href="#why">이렇게 정한 이유</a><a href="#ask">확인 사항</a></div></nav>
 <main>
 <div class="in"><dl class="facts">${D.핵심수치.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}<span>${f[2]}</span></dd></div>`).join("")}</dl></div>
 <section id="read"><div class="in">${머리(D.원고)}
@@ -256,7 +256,7 @@ document.getElementById("page").innerHTML = `
 <section id="scene" class="dark"><div class="in">${머리(D.장면)}
 <div class="play"><div class="scr" id="scr"></div><div class="cap" id="cap" aria-live="polite"></div><div class="tl" id="tl"></div></div>
 <div class="try"><div><h3>${D.장면.체험제목}</h3><p>${D.장면.체험설명}</p><label for="num">조사 인원 <span id="numv"></span></label><input id="num" type="range" min="0" max="4" step="1" value="0"><output id="out" for="num"></output></div><div class="scr" id="lab"></div></div></div></section>
-<section id="why"><div class="in">${머리(D.이유)}<ol class="why">${D.이유.결정.map(w => `<li><div><h3>${w[0]}</h3><div class="ev">${점(w[1])}${w[2]}</div></div><dl><div><dt>원고에서 본 이유</dt><dd>${w[3]}</dd></div><div><dt>연구에서 확인된 것</dt><dd>${w[4]}</dd></div><div><dt>여기까지는 말할 수 없습니다</dt><dd>${w[5]}</dd></div><div><dt>검토하고 뺀 방법</dt><dd>${w[6]}</dd></div><div class="s">출처: ${w[7].map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join(", ")}</div></dl></li>`).join("")}</ol></div></section>
+<section id="why"><div class="in">${머리(D.이유)}<ol class="why">${D.이유.결정.map(w => `<li><div><h3>${w[0]}</h3><div class="ev">${점(w[1])}${w[2]}</div></div><dl><div><dt>자료에서 본 이유</dt><dd>${w[3]}</dd></div><div><dt>연구에서 확인된 것</dt><dd>${w[4]}</dd></div><div><dt>여기까지는 말할 수 없습니다</dt><dd>${w[5]}</dd></div><div><dt>검토하고 뺀 방법</dt><dd>${w[6]}</dd></div><div class="s">출처: ${w[7].map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join(", ")}</div></dl></li>`).join("")}</ol></div></section>
 <section id="ask"><div class="in">${머리(D.확인)}<ol class="q3">${D.확인.항목.filter(q => q[1]).map(q => `<li><span class="who">${q[0]}께</span><h3>${q[2]}</h3><p>${q[3]}</p><ul class="ch">${q[4].map(c => `<li>${c}</li>`).join("")}</ul></li>`).join("")}</ol><ol class="qr">${D.확인.항목.filter(q => !q[1]).map(q => `<li><span class="who">${q[0]}께</span><h3>${q[2]}</h3><p>${q[3]}</p><ul class="ch">${q[4].map(c => `<li>${c}</li>`).join("")}</ul></li>`).join("")}</ol></div></section>
 <section id="next" class="dark" style="padding-bottom:36px"><div class="in"><h2>다음은 이렇게 진행합니다</h2><ol class="step">${D.순서.map(s => `<li${s[2] ? ' class="now"' : ""}><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("")}</ol><div class="dc">${D.내려받기.파일.map(f => `<a ${받기(f)}><b>${f[0]}로 내려받기</b>${화살}<span class="w">${f[2]}</span><span>${f[3]}</span></a>`).join("")}</div><small>${D.제작사} · ${D.차시}, ${D.제목}<br>${D.안내}</small></div></section>
 </main>`;
