@@ -18,6 +18,8 @@ html{scroll-padding-top:56px}
 #hero .k{font-size:clamp(18px,1.6vw,23px);font-weight:600}
 #hero .big{font-size:clamp(18px,1.55vw,23px);line-height:1.6;max-width:25em;margin-bottom:30px;text-wrap:pretty}
 .go{display:flex;flex-wrap:wrap;gap:10px}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:12px}.dl a{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 24px;border-radius:99px;background:var(--sun);color:var(--ink);font-weight:800;text-decoration:none;transition:transform .2s}.dl a:hover,.dc a:hover{transform:translateY(-2px)}.dl svg,.dc svg{width:20px;height:20px;flex:none}
+.dc{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(44px,5vw,76px)}.dc a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;border-radius:26px;padding:clamp(22px,2.4vw,36px);background:var(--sun);color:var(--ink);text-decoration:none;transition:transform .2s}.dc a+a{background:#fff}.dc b{font-size:clamp(26px,2.5vw,36px);letter-spacing:-.05em;line-height:1.2}.dc svg{width:34px;height:34px}.dc span{grid-column:1/-1;line-height:1.6}.dc .w{font-weight:600}
 #hero .ex{font-size:14px;line-height:1.5;max-width:42em;margin-top:clamp(26px,4vw,52px)}
 #hero>svg{position:absolute;height:132%;top:-13%;left:36%;aspect-ratio:1;overflow:visible}
 #hero .d{transform-box:view-box;animation:in 1.5s cubic-bezier(.3,.9,.2,1) both}@keyframes in{from{transform:translate(var(--x),var(--y));opacity:0}}
@@ -74,7 +76,7 @@ section{padding-block:clamp(72px,9vw,140px)}section h2{max-width:15em}
  .qr>li{grid-template-columns:minmax(0,1fr)}.step{grid-template-columns:1fr 1fr;row-gap:32px}.pz>li{grid-template-columns:minmax(0,1fr)}.do{grid-column:1}
 }
 @media(max-width:640px){
- .q3,.do,.why dl,.goals li{grid-template-columns:minmax(0,1fr)}.facts{column-gap:18px}
+ .dc,.q3,.do,.why dl,.goals li{grid-template-columns:minmax(0,1fr)}.facts{column-gap:18px}
  .bar{flex-direction:column;align-items:stretch}.bar div,.bar div.hot{flex:none!important;height:auto;flex-direction:row;align-items:center;font-size:16px}.bar div.hot{padding-block:22px}
  .pcs{grid-template-columns:minmax(0,1fr)}.pc,.pc:first-child,.pc:last-child{padding:16px 20px 18px;min-height:0!important;border-radius:6px}.pc:first-child{border-radius:18px 18px 6px 6px}.pc:last-child{border-radius:6px 6px 18px 18px}.pc+.pc{padding-top:20px}
  .pc:not(:last-child)::after{right:30px;top:auto;bottom:-15px;clip-path:inset(12px -6px -8px -6px);box-shadow:0 4px 0 -1px var(--mist)}.pz .hot .pc::after{box-shadow:0 4px 0 -1px var(--blue)}
@@ -97,6 +99,11 @@ const 기획 = {
   로고2: "elics.png", // 엘릭스 로고(흰색)
   문구: "콘텐츠 기획 및 교수설계, 연출",
   안내: "예시 시안입니다. 구성을 보여 드리려고 직접 만든 가상 원고로 채웠으며, 실제 강의나 교수님의 원고가 아닙니다.",
+  내려받기: { // 글을 고치면 내려받기_도구/만들기.sh 로 두 파일을 다시 만듭니다
+    주소: "https://hiddenlife2014-dot.github.io/content-demo/plan/", 이름: "3차시 기획안_표본으로 전체를 짐작하기",
+    파일: [["PDF", "files/plan-3.pdf", "보관, 인쇄, 보고용", "그대로 읽고 인쇄하는 A4 문서입니다. 이유와 근거, 모든 장면이 펼쳐져 있습니다."], ["PPT", "files/plan-3.pptx", "회의, 편집용", "글자를 직접 고칠 수 있는 슬라이드입니다. 회의 자료에 옮겨 쓰기 좋습니다."]],
+  },
+  작성일: "2027년 1월 2일",
   차시: "3차시 기획안",
   제목: "표본으로 전체를 짐작하기",
   결론: "학습자가 가장 헷갈리는 ‘두 가지 오차’에만 특화영상 한 편을 쓰고, 나머지는 교수님 강의로 담백하게 이어 갑니다.",
@@ -228,12 +235,14 @@ const D = 기획, 안 = location.hash === "#in";
 const 시각 = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 const 머리 = o => `<h2>${o.제목}</h2><p class="lead">${o.설명}</p>`;
 const 점 = n => `<div class="m" aria-hidden="true">${[1, 2, 3].map(i => `<i${i <= n ? ' class="on"' : ""}></i>`).join("")}</div>`;
+const 바깥 = /claudeusercontent/.test(location.hostname), 화살 = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v11M5 8.5l5 5 5-5M3 18h14"/></svg>';
+const 받기 = f => 바깥 ? `href="${D.내려받기.주소 + f[1]}" target="_blank" rel="noopener"` : `href="${f[1]}" download="${D.내려받기.이름}.${f[1].split(".").pop()}"`;
 const 대목 = D.원고.대목, 수 = 대목.length, 자리 = 대목.map((x, i) => [(i * 100 + 4) / 수, x[1] ? 268 - x[1] * 62 : 206]);
 const 곡선 = p => p.map(([x, y], i) => i ? `C${(p[i - 1][0] + x) / 2} ${p[i - 1][1]} ${(p[i - 1][0] + x) / 2} ${y} ${x} ${y}` : `M${x} ${y}`).join("");
 const 아는 = 자리.filter((_, i) => 대목[i][1]), 난이 = ["보강 뒤 판단", "낮음", "보통", "높음"];
 document.getElementById("page").innerHTML = `
 <header id="hero" class="dark">${안 ? "" : `<div class="mp"><div class="in"><img src="${D.로고}" alt="${D.제작사}"><img src="${D.로고2}" alt="엘릭스"><p>${D.문구}</p></div></div>`}${첫그림()}
-<div class="in"><div class="po"><p class="k">${D.차시}</p><h1>${D.제목}</h1><p class="big">${D.결론}</p><p class="go"><a class="pill" href="#scene">핵심 장면 보기</a><a class="pill ghost" href="#ask">정해 주실 것</a></p><p class="ex">${D.안내}</p></div></div></header>
+<div class="in"><div class="po"><p class="k">${D.차시}</p><h1>${D.제목}</h1><p class="big">${D.결론}</p><p class="go"><a class="pill" href="#scene">핵심 장면 보기</a><a class="pill ghost" href="#ask">정해 주실 것</a></p><p class="dl">${D.내려받기.파일.map(f => `<a ${받기(f)}>${화살}${f[0]} 내려받기</a>`).join("")}</p><p class="ex">${D.안내}</p></div></div></header>
 <nav class="dark" aria-label="페이지 안 이동"><div class="in"><a href="#read">원고 분석</a><a href="#plan">교수설계와 연출</a><a href="#scene">핵심 장면</a><a href="#why">이렇게 정한 이유</a><a href="#ask">확인 사항</a></div></nav>
 <main>
 <div class="in"><dl class="facts">${D.핵심수치.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}<span>${f[2]}</span></dd></div>`).join("")}</dl></div>
@@ -249,7 +258,7 @@ document.getElementById("page").innerHTML = `
 <div class="try"><div><h3>${D.장면.체험제목}</h3><p>${D.장면.체험설명}</p><label for="num">조사 인원 <span id="numv"></span></label><input id="num" type="range" min="0" max="4" step="1" value="0"><output id="out" for="num"></output></div><div class="scr" id="lab"></div></div></div></section>
 <section id="why"><div class="in">${머리(D.이유)}<ol class="why">${D.이유.결정.map(w => `<li><div><h3>${w[0]}</h3><div class="ev">${점(w[1])}${w[2]}</div></div><dl><div><dt>원고에서 본 이유</dt><dd>${w[3]}</dd></div><div><dt>연구에서 확인된 것</dt><dd>${w[4]}</dd></div><div><dt>여기까지는 말할 수 없습니다</dt><dd>${w[5]}</dd></div><div><dt>검토하고 뺀 방법</dt><dd>${w[6]}</dd></div><div class="s">출처: ${w[7].map(l => `<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join(", ")}</div></dl></li>`).join("")}</ol></div></section>
 <section id="ask"><div class="in">${머리(D.확인)}<ol class="q3">${D.확인.항목.filter(q => q[1]).map(q => `<li><span class="who">${q[0]}께</span><h3>${q[2]}</h3><p>${q[3]}</p><ul class="ch">${q[4].map(c => `<li>${c}</li>`).join("")}</ul></li>`).join("")}</ol><ol class="qr">${D.확인.항목.filter(q => !q[1]).map(q => `<li><span class="who">${q[0]}께</span><h3>${q[2]}</h3><p>${q[3]}</p><ul class="ch">${q[4].map(c => `<li>${c}</li>`).join("")}</ul></li>`).join("")}</ol></div></section>
-<section id="next" class="dark" style="padding-bottom:36px"><div class="in"><h2>다음은 이렇게 진행합니다</h2><ol class="step">${D.순서.map(s => `<li${s[2] ? ' class="now"' : ""}><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("")}</ol><small>${D.제작사} · ${D.차시}, ${D.제목}<br>${D.안내}</small></div></section>
+<section id="next" class="dark" style="padding-bottom:36px"><div class="in"><h2>다음은 이렇게 진행합니다</h2><ol class="step">${D.순서.map(s => `<li${s[2] ? ' class="now"' : ""}><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("")}</ol><div class="dc">${D.내려받기.파일.map(f => `<a ${받기(f)}><b>${f[0]}로 내려받기</b>${화살}<span class="w">${f[2]}</span><span>${f[3]}</span></a>`).join("")}</div><small>${D.제작사} · ${D.차시}, ${D.제목}<br>${D.안내}</small></div></section>
 </main>`;
 
 const $ = i => document.getElementById(i), 컷 = D.장면.컷; let 지금 = 3;
@@ -277,6 +286,9 @@ const 움직이기 = () => {
   $("two").lastElementChild.textContent = `두 조사 모두 ${n.toLocaleString()}명씩`;
 };
 $("num").addEventListener("input", 움직이기); 움직이기();
+// 내려받는 PDF와 PPT는 여기 글과 그림을 그대로 가져다 만듭니다 (내려받기_도구/만들기.sh)
+window.자료 = { 기획: D, 그림, 과녁, 둘, 판, 첫그림, 시각, 시작, 인원, 말, 난이 };
+
 // 지금 보고 있는 곳을 위쪽 메뉴에 표시합니다
 const 메뉴 = [...document.querySelectorAll("nav a")], 본다 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) 메뉴.forEach(a => a.classList.toggle("on", a.hash === "#" + e.target.id)) }), { rootMargin: "-45% 0px -50%" });
 document.querySelectorAll("main section").forEach(s => 본다.observe(s));
