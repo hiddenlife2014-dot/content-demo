@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>29과목 기획 현황</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="mp.css">
+<style>
+:root{--c0:#e6eaf4;--c1:#cdd6ff;--c2:#a5b4ff;--c3:#7187ff;--c4:#3d5afe;--c5:#ffd43b;--c6:#14244d;--hot:#ff6a3d}
+.s0{--c:var(--c0)}.s1{--c:var(--c1)}.s2{--c:var(--c2)}.s3{--c:var(--c3)}.s4{--c:var(--c4)}.s5{--c:var(--c5)}.s6{--c:var(--c6)}
+button{background:none;border:0;padding:0;text-align:inherit}
+.bar{background:var(--night);position:relative;z-index:3}.bar .in{max-width:none;padding-inline:clamp(18px,2.6vw,40px)}
+.sw{margin-left:auto;display:flex;flex:none;background:#ffffff1a;border-radius:99px;padding:4px}.sw button{min-height:44px;padding:0 18px;border-radius:99px;font-size:15px;font-weight:600;color:#c6d1ea;white-space:nowrap}.sw [aria-pressed=true]{background:#fff;color:var(--night);font-weight:800}.ex .sw [aria-pressed=true]{background:var(--sun)}
+.note{background:var(--sun);color:var(--ink);font-weight:600;font-size:15px;line-height:1.45;padding:9px clamp(18px,2.6vw,40px)}
+.desk{display:grid;grid-template-columns:minmax(340px,.62fr) minmax(0,1fr)}
+.now{background:var(--night);color:#fff;padding:clamp(22px,2.6vw,40px)}.now .stick{position:sticky;top:clamp(22px,2.6vw,40px)}
+.now h1{font-size:clamp(40px,4.1vw,68px);line-height:1.08;letter-spacing:-.06em}.now>.stick>p{color:#c6d1ea;margin-top:16px;line-height:1.6;max-width:30em}
+.who{display:flex;margin-top:24px;border-bottom:1px solid #ffffff2e}.who button{flex:1;padding:8px 6px 12px 0;color:#9aa8c9;font-weight:600;font-size:15px;line-height:1.35;position:relative}.who b{display:block;font-size:38px;line-height:1.1;letter-spacing:-.05em}.who [aria-pressed=true]{color:#fff}.who [aria-pressed=true]::after{content:"";position:absolute;inset:auto 14px -1px 0;height:3px;background:var(--sun)}
+.todo a,.todo button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;width:100%;padding:12px 0 13px;border-bottom:1px solid #ffffff1f;text-decoration:none;line-height:1.45}.todo b{font-size:19px;letter-spacing:-.035em}.todo em{font-style:normal;font-weight:800;color:var(--sun);align-self:center}.todo span{color:#b3c0de;font-size:15px;grid-column:1}.todo a:hover b,.todo button:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.todo i{grid-column:1/-1;height:4px;border-radius:4px;background:var(--sun);margin-top:8px;transform-origin:0 50%;animation:grow .7s both}@keyframes grow{from{transform:scaleX(0)}}
+.now h2{font-size:17px;letter-spacing:-.03em;line-height:1.4;margin-top:28px;color:#c6d1ea}.in2 a{display:flex;gap:12px;padding:6px 0;min-height:36px;text-decoration:none;font-size:15px;line-height:1.5}.in2 span{margin-left:auto;color:#9aa8c9;flex:none}.in2 a:hover b{text-decoration:underline}
+.now .pill{margin-top:26px;background:var(--sun)}
+.map{padding:clamp(20px,2.2vw,34px) clamp(18px,2.6vw,40px) 48px;background:#fff}
+.tool{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}.tool .g{display:flex;background:var(--mist);border-radius:99px;padding:4px}.tool .g button{min-height:40px;padding:0 17px;border-radius:99px;font-weight:600;font-size:15px;color:var(--sub)}.tool .g [aria-pressed=true]{background:var(--ink);color:#fff}
+.tool input{flex:1 1 210px;min-height:48px;border:1.5px solid #c4cce0;border-radius:99px;padding:0 20px;font:inherit;font-size:16px;color:var(--ink);background:#fff;letter-spacing:inherit}.tool input::placeholder{color:#6a7590}
+.ax,.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,300px) 84px;gap:14px;align-items:center}
+.ax{position:sticky;top:0;background:#fffffff2;z-index:2;padding-block:12px 4px;font-size:14px;font-weight:600;color:var(--sub);align-items:end}.ax .st{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}.ax button{min-height:52px;padding:4px 2px 5px;border-radius:10px;line-height:1.25;font-weight:600;font-size:13px;color:var(--sub);text-align:center;letter-spacing:-.05em;white-space:nowrap}.ax button b{display:block;font-size:19px;color:var(--ink);letter-spacing:-.04em}.ax button:hover{background:var(--mist)}.ax [aria-pressed=true]{background:var(--ink);color:#fff}.ax [aria-pressed=true] b{color:#fff}
+.grp{display:flex;align-items:baseline;gap:10px;font-size:16px;margin:0;padding:13px 0 5px;border-top:1.5px solid var(--ink)}.row+.grp{margin-top:9px}.grp small{font-weight:600;color:var(--sub)}
+.row{min-height:31px;text-decoration:none;font-size:16px;line-height:1.3;border-radius:8px}.row>b{font-weight:600;letter-spacing:-.035em}.row small{color:var(--sub);font-size:13px;margin-left:5px;white-space:nowrap}.row>span{font-size:14px;color:var(--sub);letter-spacing:-.03em}.row:hover,.row.hi{background:var(--pale);box-shadow:0 0 0 4px var(--pale)}
+.tk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}.tk i{height:15px;border-radius:4px;background:var(--c0)}.tk .on{background:var(--c)}.tk .wt{box-shadow:inset 0 0 0 2.5px var(--hot)}
+.row em{font-style:normal;font-size:14px;font-weight:600;text-align:right;color:var(--sub);white-space:nowrap}.row em.w{color:#b8370f}.none{padding:36px 0;font-weight:600}
+.fix{background:var(--mist);padding-block:clamp(44px,5vw,76px)}.fix h2{font-size:clamp(28px,3vw,44px)}.fix ul{margin-top:28px;columns:2;column-gap:56px}.fix li{break-inside:avoid;border-top:1px solid #cdd4e6;padding:13px 0;line-height:1.5}.fix li b{font-size:18px;letter-spacing:-.03em}.fix li span{display:block;color:var(--sub);font-size:15px}
+.end{background:var(--night);color:#fff;padding-block:clamp(40px,4.4vw,64px)}.end .in{display:flex;flex-wrap:wrap;gap:22px 48px;align-items:center;justify-content:space-between}.end p{max-width:36em;color:#c6d1ea}.end b{color:#fff;font-size:22px;letter-spacing:-.04em;display:block;margin-bottom:4px}
+
+.pl{--g:clamp(56px,7vw,112px)}.pl section{padding-block:var(--g)}.pl h2{font-size:clamp(32px,4.2vw,60px);max-width:17em}.pl .k{font-weight:800;color:var(--blue);font-size:18px;margin-bottom:12px}.dark .k{color:var(--sun)}
+.ch{background:var(--blue);color:#fff;padding-block:clamp(18px,2vw,28px) 0!important;overflow:hidden}.nav{display:flex;flex-wrap:wrap;gap:6px 22px;font-weight:600}.nav a{min-height:44px;display:flex;align-items:center;text-decoration:none}.nav a:hover{text-decoration:underline;text-underline-offset:5px}.nav a:nth-child(2){margin-left:auto}
+.ch .two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,72px);align-items:center;min-height:min(62vh,600px);padding-block:20px 36px}.ch .tag{font-weight:600;font-size:18px}.ch h1{font-size:clamp(46px,7vw,118px);line-height:1.04;letter-spacing:-.065em;margin-top:10px}.ch h1.l{font-size:clamp(38px,5vw,82px)}.ch .con{font-size:clamp(18px,1.6vw,23px);line-height:1.6;margin-top:24px;max-width:27em}.ch svg{display:block;width:100%;max-height:600px;overflow:visible}.ch svg .p{animation:fall .6s cubic-bezier(.2,.8,.2,1) both}@keyframes fall{from{transform:translateY(-90px);opacity:0}}.ch svg text{font-weight:800;letter-spacing:-.04em}
+.go2{background:var(--night);color:#fff}.go2 .in{padding-block:22px 24px}.go2 ol{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.go2 li{border-top:4px solid #ffffff2e;padding-top:10px;color:#93a1c2;font-weight:600;line-height:1.4}.go2 .past{border-color:#7187ff;color:#c6d1ea}.go2 .cur{border-color:var(--sun);color:#fff}.go2 p{margin-top:16px;color:#c6d1ea}.go2 p b{color:#fff}.go2 p.w{background:var(--sun);color:var(--ink);border-radius:14px;padding:12px 18px;font-weight:600}.go2 p.w b{color:var(--ink);margin-right:10px}
+.aim .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px clamp(32px,6vw,100px)}.aim ol{align-self:end}.aim li{border-top:1.5px solid var(--ink);padding:17px 0 19px;font-size:clamp(18px,1.5vw,21px);line-height:1.5;font-weight:600}.aim .org{color:var(--sub);margin-top:24px;max-width:34em}.aim .org b{color:var(--ink);display:block}
+.con2{background:var(--mist)}.hard{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0 clamp(24px,3.4vw,56px);margin-top:clamp(32px,4vw,56px)}.hard li{border-top:3px solid var(--ink);padding-top:16px;font-size:19px;line-height:1.5;font-weight:600;margin-bottom:20px}.small{color:var(--sub);margin-top:20px}
+.flow{background:var(--night);color:#fff}.ph{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;margin-top:clamp(30px,4vw,54px)}.ph li{background:#ffffff14;border-radius:18px;padding:20px 22px 24px;line-height:1.55;color:#c6d1ea}.ph li b{display:block;color:#fff;font-size:23px;letter-spacing:-.045em;line-height:1.3}.ph li em{font-style:normal;color:var(--sun);font-weight:800;display:block;margin-bottom:6px}.ph li span{display:block;margin-top:12px;color:#fff;font-weight:600}
+.ph small{display:inline-block;background:var(--sun);color:var(--ink);font-weight:600;border-radius:10px;padding:5px 12px;margin-top:12px}.w13{margin-top:36px}.w13 li{display:grid;grid-template-columns:3.2em minmax(0,11em) minmax(0,1.35fr) minmax(0,1fr);gap:4px 22px;align-items:baseline;border-top:1px solid #ffffff26;padding:14px 0;line-height:1.5}.w13 .n{font-weight:800;color:#9aa8c9}.w13 b{font-size:20px;letter-spacing:-.04em}.w13 .se{color:#c6d1ea}.w13 .q{font-weight:600}.w13 .sp{background:var(--blue);border:0;border-radius:16px;padding:18px 20px;margin-inline:-20px}.w13 .sp .n,.w13 .sp .se{color:#fff}.w13 .sp+li{border:0}.w13 small{display:inline-block;background:var(--sun);color:var(--ink);font-weight:800;border-radius:99px;padding:2px 11px;margin-left:8px;letter-spacing:-.02em;white-space:nowrap}.later{margin-top:28px;border:1.5px dashed #ffffff5c;border-radius:18px;padding:22px 26px;color:#c6d1ea}.later b{color:#fff;display:block;font-size:20px}
+.how .top2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(32px,6vw,100px);align-items:end}.how .top2>p{font-size:clamp(18px,1.5vw,21px);line-height:1.6}.tpl{display:grid;grid-template-columns:3fr 7fr 7fr 6fr 3fr;gap:4px;margin-top:clamp(32px,4vw,54px)}.tpl li{background:var(--pale);padding:16px 16px 20px;line-height:1.45;font-size:15.5px}.tpl li:first-child{border-radius:18px 4px 4px 18px;background:var(--ink);color:#fff}.tpl li:last-child{border-radius:4px 18px 18px 4px;background:var(--ink);color:#fff}.tpl b{display:block;font-size:19px;letter-spacing:-.04em}.exc{margin-top:36px}.exc li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.7fr) minmax(0,1.7fr);gap:4px 28px;border-top:1px solid var(--line);padding:16px 0;line-height:1.55}.exc b{font-size:19px;letter-spacing:-.035em}.exc i{font-style:normal;font-weight:800;color:var(--blue)}
+.dir{background:var(--sun)}.dir .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px clamp(32px,6vw,100px);align-items:end}.dir .k{color:var(--ink)}.dir h2{font-size:clamp(44px,6.4vw,100px);line-height:1.05;letter-spacing:-.065em}.dir .hd{grid-column:1/-1}.dir .hd h2{max-width:none}.dir .tx{font-size:clamp(18px,1.5vw,21px);line-height:1.6;align-self:start;max-width:30em}.dir dl{align-self:start;border-top:2px solid var(--ink)}.dir dl div{display:grid;grid-template-columns:6.5em minmax(0,1fr);padding:14px 0;border-bottom:1px solid #101a3338}.dir dt{font-weight:600}.dir dd{font-weight:800}
+.sps{display:grid;gap:clamp(48px,6vw,90px);margin-top:clamp(36px,4.4vw,64px)}.sps article{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px clamp(28px,4vw,64px);align-items:center}.sps svg{display:block;width:100%;border-radius:22px;background:#0f1d3d}.sps h3{font-size:clamp(26px,2.5vw,38px);letter-spacing:-.05em;line-height:1.2}.sps .m{color:var(--sub);font-weight:600;margin-bottom:8px}.sps .q{font-size:20px;font-weight:600;line-height:1.5;margin-top:16px}.ch2{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ch2 button{min-height:50px;padding:0 22px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--ink);font-weight:800}.ch2 [aria-pressed=true]{background:var(--ink);color:#fff}.ans{margin-top:16px;line-height:1.6}.ans b{display:block;font-size:19px}.sps .t{grid-template-columns:minmax(0,1fr)}.two2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,4vw,64px);margin-top:clamp(32px,4vw,54px)}.two2 li{border-top:3px solid var(--blue);padding:20px 0 34px}.two2 h3{font-size:clamp(23px,2vw,30px);letter-spacing:-.045em}.two2 p{margin-top:10px;line-height:1.6}.two2 .q{font-weight:600;font-size:19px}
+.why{background:var(--mist)}.why article{border-top:2px solid var(--ink);padding:26px 0 36px;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:16px clamp(28px,4vw,64px)}.why article:first-of-type{margin-top:clamp(32px,4vw,56px)}.why h3{font-size:clamp(23px,2vw,30px);letter-spacing:-.045em}.why dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px 20px;line-height:1.6}.why dt{font-weight:800}.why a{text-underline-offset:4px;font-size:15px}.why .ds{display:flex;flex-wrap:wrap;gap:4px 16px}
+.chk ul{margin-top:clamp(28px,3.4vw,48px)}.chk li{display:grid;grid-template-columns:8em minmax(0,1fr);gap:4px 20px;border-top:1px solid var(--line);padding:17px 0;line-height:1.5;font-size:19px;font-weight:600}.chk li b{color:var(--blue)}.chk li:last-child{border-bottom:1px solid var(--line)}
+.end .pill+.pill{margin-left:0}
+#view{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--blue);z-index:9}#view header{background:var(--night)}#view .in{width:100%}#view iframe{flex:1;width:100%;border:0}
+@media(max-width:1100px){.desk{grid-template-columns:minmax(0,1fr)}.now .stick{position:static}}
+@media(max-width:760px){
+ .bar .in{flex-wrap:wrap;padding-block:10px}.bar p{display:none}.sw{margin-left:0;width:100%}.sw button{flex:1;text-align:center;padding:0 8px}
+ .tool .g{width:100%}.tool .g button{flex:1;text-align:center;min-height:44px;padding:0 6px}
+ .ax{position:static;grid-template-columns:minmax(0,1fr)}.ax>span{display:none}.ax .st{grid-template-columns:repeat(3,minmax(0,1fr))}.row{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px;padding:9px 0;font-size:17px}.row>span{grid-column:1/-1;order:2}.row .tk{grid-column:1/-1;order:3}
+ .fix ul{columns:1}.ch .two,.aim .in,.how .top2,.dir .in,.sps article,.why article,.two2{grid-template-columns:minmax(0,1fr)}.ch .two{min-height:0}.nav a:nth-child(2){margin-left:0}
+ .go2 ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px}.w13 li{grid-template-columns:2.8em minmax(0,1fr);gap:2px 8px}.w13 li>*{grid-column:2}.w13 .n{grid-column:1;grid-row:1}.w13 .sp{margin-inline:-14px;padding-inline:14px}.tpl{grid-template-columns:minmax(0,1fr)}.tpl li,.tpl li:first-child,.tpl li:last-child{border-radius:12px}.exc li,.why dl,.chk li{grid-template-columns:minmax(0,1fr)}.why dd{margin-bottom:10px}
+}
+</style>
+</head>
+<body>
+<header class="bar mp dark"><div class="in"><img src="metapilot.svg" alt="메타파일럿"><img src="elics.png" alt="엘릭스"><p>콘텐츠 기획 및 교수설계, 연출</p><div class="sw" role="group" aria-label="보는 상태"><button id="m0">현재</button><button id="m1">진행 중 예시</button></div></div></header>
+<p class="note" id="note" hidden>예시 상태입니다. 착수 24일째라고 가정해 지어낸 진행과 웨이브 배정이며, 실제 진행이 아닙니다.</p>
+<main id="home"></main><main id="course" hidden></main>
+<div id="view" class="dark" hidden><header class="mp"><div class="in"><img src="metapilot.svg" alt="메타파일럿"><img src="elics.png" alt="엘릭스"><p>차시 예시</p><a class="r" id="back" href="#">과정 기획안으로</a></div></header></div>
+<script src="data.js"></script>
+<script>
+{
+const 단계 = ["자료 전", "자료 접수", "자료 분석", "교수설계", "연출", "기획안 확인", "확정"];
+const 하는일 = ["평소 쓰시던 자료가 들어오면 시작합니다", "교수님 자료를 받고 있습니다", "자료를 끝까지 읽고 어려운 곳과 빈 곳을 찾고 있습니다", "내용에 맞는 가르치는 방법을 고르고 있습니다", "그 방법이 잘 드러나는 화면을 정하고 있습니다", "교수님과 담당자님이 기획안을 확인하실 차례입니다", "기획안이 확정되어 스토리보드와 제작으로 넘어갑니다"];
+const 구분 = { 담당자: ["담당자님이 확인할 것", "확인"], 답변: ["교수님 답을 기다리는 것", "답"], 자료: ["교수님 자료를 기다리는 것", "자료"] };
+const 웨이브말 = { 1: "설계 1~4주", 2: "설계 3~6주", 3: "설계 5~8주" };
+const $ = i => document.getElementById(i), e = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`), 주소 = s => /^https:\/\//.test(s) ? e(s) : "#";
+const 상태 = { 예시: !window.현황.시작 && location.hash === "#example", 묶음: "트랙", 찾기: "", 거름: null, 누구: "담당자", 전부: false };
+let B, 위치 = 0;
+
+const 읽기 = () => {
+  const S = window.현황, X = 상태.예시 ? window.예시 : null, 기준 = X ? X.기준 : S.기준;
+  const 며칠 = d => typeof d === "number" ? 기준 - d : Math.round((Date.parse(기준) - Date.parse(d)) / 864e5);
+  const 과목 = S.과목.map(c => { const d = (window.설계 || {})[c.번호] || {}, p = (window.기획안 || {})[c.번호]; return { ...c, 웨이브: X ? X.웨이브[c.번호] : c.웨이브, 단계: Math.min(6, Math.max(0, +(X ? X.단계[c.번호] : c.단계) || 0)), 받은주: X ? X.받은주[c.번호] : c.받은주, 안: { ...d, ...p }, 완성: window.완성.includes(c.번호) } });
+  const 붙임 = a => a.map(g => ({ ...g, 과: 과목.find(c => c.번호 === g.과목) })).filter(g => g.과);
+  const 기다림 = 붙임((X || S).기다림).map(g => ({ ...g, 일: Math.max(0, 며칠(g.부터)) || 0 })).sort((a, b) => b.일 - a.일);
+  과목.forEach(c => { c.기 = 기다림.filter(g => g.과 === c) });
+  B = { 과목, 기다림, 소식: 붙임((X || S).소식).map(g => ({ ...g, 일: 며칠(g.날) })).sort((a, b) => a.일 - b.일), 수: 단계.map((_, i) => 과목.filter(c => c.단계 === i).length), 유지: S.유지보수, 기준: X ? "" : 기준 };
+};
+const 날말 = n => n <= 0 ? "오늘" : n === 1 ? "어제" : n + "일 전", 방향 = c => c.안.연출 ? `${c.안.교수설계?.기본유형 || ""}, ${c.안.연출.콘셉트이름 || c.안.연출.주연출}` : "";
+
+const 왼쪽 = () => {
+  const P = B.과목, 수 = f => P.filter(f).length;
+  if (B.수[0] === P.length && !B.기다림.length) {
+    const 정할 = [[`담당 교수님 ${수(c => !c.교수)}명`, "과목마다 한 분 이상. 정해지면 이름으로도 찾을 수 있습니다", 수(c => !c.교수) + "과목 미정", "트랙", ""], ["세 웨이브에 나눌 과목", "10과목, 10과목, 9과목씩. 촬영할 수 있는 날을 받은 뒤 정합니다", 수(c => !c.웨이브) + "과목 미정", "웨이브", ""], ["블렌디드 과목의 개발 분량", "대면 수업과 나누는 방식에 따라 달라집니다", 수(c => c.형태 === "블렌디드") + "과목 협의", "트랙", "블렌디드"]], 완 = P.find(c => c.완성);
+    return `<h1>아직 시작 전입니다</h1><p>과목마다 기획안 하나, 모두 ${P.length}개를 만듭니다. 설계 방향은 안으로 먼저 적어 두었습니다. 과목을 누르면 볼 수 있습니다.</p>
+${완 ? `<a class="pill" href="#c-${완.번호}">${e(완.이름)} 기획안 예시 보기</a>` : ""}
+<h2>시작할 때 먼저 정할 것</h2><div class="todo">${정할.map(x => `<button data-go="${x[3]}" data-q="${x[4]}"><b>${x[0]}</b><em>${x[2]}</em><span>${x[1]}</span></button>`).join("")}</div>`;
+  }
+  const L = B.기다림.filter(g => g.누구 === 상태.누구), 최대 = Math.max(1, ...B.기다림.map(g => g.일)), 보임 = 상태.전부 ? L : L.slice(0, 5);
+  return `<h1>지금 봐 주실 기획안 ${B.기다림.filter(g => g.누구 === "담당자").length}개</h1><p>${P.length}개 가운데 ${B.수[6]}개가 확정됐고, ${P.length - B.수[6] - B.수[0]}개를 만들고 있습니다.${B.기준 ? ` ${e(B.기준)} 기준입니다.` : ""}</p>
+<div class="who" role="group" aria-label="누가 할 일인지">${Object.entries(구분).map(([k, v]) => `<button data-who="${k}" aria-pressed="${k === 상태.누구}"><b>${B.기다림.filter(g => g.누구 === k).length}</b>${v[0]}</button>`).join("")}</div>
+<div class="todo">${보임.map(g => `<a href="#c-${g.과목}" data-c="${g.과목}"><b>${e(g.과.이름)}</b><em>${g.일}일째</em><span>${e(g.무엇)}</span><i style="width:${Math.max(3, g.일 / 최대 * 100)}%"></i></a>`).join("") || "<p>지금은 없습니다.</p>"}${L.length > 보임.length ? `<button data-all="1"><b>나머지 ${L.length - 보임.length}건 더 보기</b></button>` : ""}</div>
+${B.소식.length ? `<h2>새로 들어온 교수님 자료</h2><div class="in2">${B.소식.slice(0, 4).map(g => `<a href="#c-${g.과목}" data-c="${g.과목}"><b>${e(g.과.이름)}</b>${e(g.무엇)}<span>${날말(g.일)}</span></a>`).join("")}</div>` : ""}`;
+};
+const 줄 = c => { const g = c.기[0], s = c.단계, 글 = g ? `${구분[g.누구][1]} ${g.일}일째` : 단계[s];
+  return `<a class="row" href="#c-${c.번호}" data-c="${c.번호}" aria-label="${e(c.이름)}, ${단계[s]}${g ? ", " + 글 : ""}"><b>${e(c.이름)}${c.형태 === "블렌디드" ? "<small>블렌디드</small>" : ""}</b><span>${e(방향(c))}</span><div class="tk s${s}">${[1, 2, 3, 4, 5, 6].map(m => `<i class="${m <= s ? "on" : ""}${g && g.누구 !== "담당자" && m === Math.max(1, s) ? " wt" : ""}"></i>`).join("")}</div><em${g ? ' class="w"' : ""}>${글}</em></a>` };
+const 지도 = () => {
+  const q = 상태.찾기.replace(/\s/g, "").toLowerCase(), f = 상태.거름;
+  const P = B.과목.filter(c => (!q || [c.이름, c.교수, c.트랙, c.형태, c.번호, 단계[c.단계], 방향(c), c.안.연출?.주연출].join(" ").replace(/\s/g, "").toLowerCase().includes(q)) && (f === null || c.단계 === f));
+  let G;
+  if (상태.묶음 === "급한 순") G = [["오래 기다린 과목부터", "", [...P].sort((a, b) => (b.기[0]?.일 ?? -1) - (a.기[0]?.일 ?? -1))]];
+  else if (상태.묶음 === "웨이브") G = [1, 2, 3, 0].map(w => [w ? `${w}웨이브${상태.예시 ? " (예시 배정)" : ""}` : "웨이브 미정", 웨이브말[w] || "촬영할 수 있는 날을 받은 뒤 10과목, 10과목, 9과목으로 나눕니다", P.filter(c => (c.웨이브 || 0) === w)]);
+  else if (상태.묶음 === "설계 유형") G = [...new Set(B.과목.map(c => c.안.교수설계?.기본유형 || "미정"))].map(t => [t, "협의 전 안", P.filter(c => (c.안.교수설계?.기본유형 || "미정") === t)]);
+  else G = [...new Set(B.과목.map(c => c.트랙))].map(t => [t, "", P.filter(c => c.트랙 === t)]);
+  return G.filter(g => g[2].length).map(g => `<h3 class="grp">${e(g[0])}<small>${g[2].length}과목${g[1] ? ", " + g[1] : ""}</small></h3>${g[2].map(줄).join("")}`).join("") || `<p class="none">찾는 과목이 없습니다. 글자나 단계를 바꿔 보세요.</p>`;
+};
+const 그림 = () => { $("rows").innerHTML = 지도(); document.querySelectorAll("[data-g]").forEach(b => b.setAttribute("aria-pressed", b.dataset.g === 상태.묶음)); document.querySelectorAll("[data-f]").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === String(상태.거름))) };
+const 전체 = () => {
+  $("home").innerHTML = `<div class="desk"><section class="now dark"><div class="stick" id="left">${왼쪽()}</div></section>
+<section class="map" aria-label="과목별 기획안 현황"><div class="tool"><div class="g" role="group" aria-label="묶어 보기">${["트랙", "웨이브", "설계 유형", "급한 순"].map(x => `<button data-g="${x}">${x}</button>`).join("")}</div><input id="q" type="search" placeholder="과목, 교수님, 단계로 찾기" aria-label="과목, 교수님, 단계로 찾기" value="${e(상태.찾기)}"></div>
+<div class="ax"><span>과목</span><span>설계 방향 (협의 전 안)</span><div class="st" role="group" aria-label="단계로 거르기">${단계.slice(1).map((s, i) => `<button data-f="${i + 1}"><b>${B.수[i + 1]}</b>${s.replace(/^자료 |^기획안 /, "")}</button>`).join("")}</div><span></span></div><div id="rows"></div></section></div>
+<section class="fix"><div class="in"><h2>유지보수 ${B.유지.length}과목은 따로 봅니다</h2><p class="lead">새로 기획하지 않고 이미 있는 강의를 고치는 일이라 위 ${B.과목.length}개에는 넣지 않았습니다.</p><ul>${B.유지.map(x => `<li><b>${e(x.변경 || x.기존)}</b><span>${x.변경 ? `지금 이름: ${e(x.기존)}. ` : ""}${e(x.할일)}</span></li>`).join("")}</ul></div></section>
+<section class="end dark"><div class="in"><p><b>여기서는 과정 기획안이 확정될 때까지를 봅니다</b>확정된 과정의 차시별 교안, 촬영, 영상, 검수는 콘텐츠 개발 진행관리 화면에서 이어집니다.</p><a class="pill" href="https://hiddenlife2014-dot.github.io/content-demo/" target="_blank" rel="noopener">진행관리 시연판 열기</a></div></section>`;
+  그림();
+};
+
+const 쌓기 = 안 => {
+  const 구 = w => (안.학습흐름 || []).findIndex(f => f.주 && w >= f.주[0] && w <= f.주[1]), 색 = ["#dfe5ff", "#ffffff", "#aebcff", "#dfe5ff"]; let o = "";
+  for (let w = 1; w <= 13; w++) { const y = 470 - w * 31, k = 안.주차?.[w - 1], 특 = k?.[3], c = 특 ? "#ffd43b" : 색[Math.max(0, 구(w))] || "#fff";
+    o += `<g class="p" style="animation-delay:${w * 60}ms"><path d="M40 ${y}L210 ${y + 62}L380 ${y}V${y + 15}L210 ${y + 77}L40 ${y + 15}Z" fill="#0d1a3f"/><path d="M40 ${y}L210 ${y - 62}L380 ${y}L210 ${y + 62}Z" fill="${c}" stroke="#3d5afe" stroke-width="2"/>${k ? `<path d="M382 ${y + 4}H410" stroke="#fff" stroke-width="1.5"/><text x="418" y="${y + 10}" font-size="18" fill="${특 ? "#ffd43b" : "#fff"}">${w}주 ${e(k[0])}</text>` : w === 1 || w === 13 ? `<path d="M382 ${y + 4}H410" stroke="#fff" stroke-width="1.5"/><text x="418" y="${y + 10}" font-size="18" fill="#fff">${w}주</text>` : ""}</g>` }
+  return `<svg viewBox="20 0 ${안.주차 ? 620 : 470} 530" role="img" aria-label="13주가 한 장씩 쌓여 한 과정이 되는 그림">${o}</svg>`;
+};
+const 단면 = (x, y, w, 층) => { let o = "", yy = y; for (const [h, c, 구멍] of 층) { yy -= h; o += 구멍 === "전부" ? "" : 구멍 === "안" ? `<path d="M${x + w * .34} ${yy}h${w * .32}v${h}h-${w * .32}z" fill="${c}"/>` : 구멍 ? `<path d="M${x} ${yy}h${w * .34}v${h}h-${w * .34}zM${x + w * .66} ${yy}h${w * .34}v${h}h-${w * .34}z" fill="${c}"/>` : `<path d="M${x} ${yy}h${w}v${h}h-${w}z" fill="${c}"/>` } return o };
+const 글 = (x, y, t, s = 21, c = "#fff") => `<text x="${x}" y="${y}" text-anchor="middle" font-size="${s}" font-weight="800" letter-spacing="-.8" fill="${c}">${t}</text>`;
+const 장면 = {
+  감광액: n => n === null ? `<svg viewBox="0 0 640 400" role="img" aria-label="마스크의 열린 가운데로 빛이 들어와 감광액의 가운데만 닿는 단면"><path d="M262 110h116v118H262z" fill="#ffd43b" opacity=".28"/><path d="M285 30v44M320 30v44M355 30v44" stroke="#ffd43b" stroke-width="7" stroke-linecap="round"/><path d="M150 92h112v18H150zM378 92h112v18H378z" fill="#c6d1ea"/>${단면(150, 350, 340, [[60, "#33477f"], [22, "#7187ff"], [40, "#a5b4ff"]])}<path d="M262 228h116v40H262z" fill="#ffd43b"/>${글(570, 106, "마스크", 18, "#c6d1ea")}${글(570, 254, "감광액", 18, "#c6d1ea")}${글(570, 285, "산화막", 18, "#c6d1ea")}${글(570, 325, "웨이퍼", 18, "#c6d1ea")}${글(70, 254, "빛 받은 곳", 18, "#ffd43b")}</svg>`
+    : `<svg viewBox="0 0 640 400" role="img" aria-label="양성은 빛 받은 가운데가 사라지고, 음성은 빛 받은 가운데만 남은 두 단면">${단면(40, 300, 260, [[62, "#33477f"], [24, "#7187ff"], [52, "#a5b4ff", 1]])}${단면(340, 300, 260, [[62, "#33477f"], [24, "#7187ff"], [52, "#ffd43b", "안"]])}${글(170, 120, "양성 감광액", 27)}${글(470, 120, "음성 감광액", 27)}${글(170, 350, "빛 받은 곳이 사라짐", 19, "#c6d1ea")}${글(470, 350, "빛 받은 곳이 남음", 19, "#ffd43b")}</svg>`,
+  순서: n => n === null ? `<svg viewBox="0 0 640 400" role="img" aria-label="산화막만 덮인 웨이퍼와 순서를 기다리는 노광, 식각 두 공정">${단면(150, 330, 340, [[74, "#33477f"], [44, "#7187ff"]])}${글(320, 303, "웨이퍼", 20)}${글(320, 241, "산화막", 20)}<rect x="150" y="70" width="160" height="66" rx="33" fill="#ffd43b"/><rect x="330" y="70" width="160" height="66" rx="33" fill="none" stroke="#fff" stroke-width="2.5"/>${글(230, 111, "먼저 식각", 23, "#101a33")}${글(410, 111, "나중에 노광", 23)}</svg>`
+    : `<svg viewBox="0 0 640 400" role="img" aria-label="바른 순서에서는 산화막 가운데만 깎이고, 순서를 바꾸면 산화막이 모두 사라진 두 단면">${단면(40, 300, 260, [[74, "#33477f"], [44, "#7187ff", 1]])}${단면(340, 300, 260, [[74, "#33477f"]])}<path d="M340 182h260v44H340z" fill="none" stroke="#ff8a66" stroke-width="2.5" stroke-dasharray="8 7"/>${글(170, 120, "노광 다음에 식각", 25)}${글(470, 120, "식각 먼저", 25)}${글(170, 350, "무늬대로 깎임", 19, "#c6d1ea")}${글(470, 350, "지켜야 할 막까지 사라짐", 19, "#ff8a66")}</svg>`,
+};
+const 답 = {};
+const 특화 = (x, i) => { const n = 답[i] ?? null; return `<div>${장면[x.장면](n)}</div><div><p class="m">${[x.언제, x.연출].filter(Boolean).map(e).join(", ")}</p><h3>${e(x.대목)}</h3><p class="q">${e(x.질문)}</p><div class="ch2" role="group" aria-label="답 고르기">${x.보기.map((b, j) => `<button data-a="${i}-${j}" aria-pressed="${n === j}">${e(b)}</button>`).join("")}</div>${n === null ? '<p class="small">학습자도 이렇게 먼저 고른 뒤 답을 봅니다.</p>' : `<p class="ans" role="status"><b>${n === x.답 ? "맞습니다" : "그렇게 생각하기 쉽습니다"}</b>${e(x.풀이)}</p>`}</div>` };
+const 과정 = k => {
+  const P = B.과목, n = P.findIndex(c => c.번호 === k), c = P[n], 앞 = P[n - 1], 뒤 = P[n + 1], A = c.안, s = c.단계, 설 = A.교수설계 || {}, 연 = A.연출 || {}, 분 = A.내용분석 || {}, 확 = A.확인사항 || {}, 이 = A.정한이유 || {}, 특 = A.특화영상 || [], 줄들 = v => [].concat(v || []);
+  const 막힘 = Array.isArray(분.어려운대목) ? 분.어려운대목 : String(분.어려운대목 || "").split(/(?<=것), |(?<=[.])\s+/).map(x => x.replace(/[.]$/, "")).filter(Boolean);
+  const 결정 = A.결정 || [{ 결정: `${설.기본유형 || ""}을 바탕으로 합니다`, 자료: "", 이유: 이.이유, 연구들: 줄들(이.연구), 뺀: 이.뺀방법 }], 첫 = A.결론 || 분.핵심 || "";
+  $("course").innerHTML = `<div class="pl"><section class="ch dark"><div class="in"><nav class="nav" aria-label="과목 이동"><a href="#">전체 현황으로</a>${앞 ? `<a href="#c-${앞.번호}">이전: ${e(앞.이름)}</a>` : "<a hidden></a>"}${뒤 ? `<a href="#c-${뒤.번호}">다음: ${e(뒤.이름)}</a>` : ""}</nav>
+<div class="two"><div><p class="tag">과정 기획안, 교수님 협의 전 안</p><h1${c.이름.length > 8 ? ' class="l"' : ""}>${e(c.이름)}</h1><p class="con">${e(첫)}</p></div>${쌓기(A)}</div></div></section>
+<div class="go2 dark"><div class="in"><ol>${단계.slice(1).map((x, m) => `<li class="${m + 1 < s || s === 6 ? "past" : m + 1 === s ? "cur" : ""}"${m + 1 === s ? ' aria-current="step"' : ""}>${x}</li>`).join("")}</ol><p><b>${s ? `지금 ${단계[s]}${상태.예시 ? " (예시 상태)" : ""}.` : "아직 자료를 받기 전입니다."}</b> ${하는일[s]}.${s === 1 ? ` 13주 가운데 ${c.받은주}주를 받았습니다.` : ""} 담당 교수님은 ${e(c.교수 || "미정")}, 웨이브는 ${c.웨이브 ? c.웨이브 + "웨이브" + (상태.예시 ? "(예시 배정)" : "") : "미정"}입니다.</p>${c.기.map(g => `<p class="w"><b>${구분[g.누구][0].replace("기다리는 것", "기다립니다").replace("확인할 것", "확인하실 차례입니다")}</b>${e(g.무엇)}, ${g.일}일째</p>`).join("")}</div></div>
+<section class="aim"><div class="in"><div><p class="k">과정 목표와 학습자</p><h2>${e(A.목표?.한문장 || c.이름 + "의 목표는 교수님과 함께 정합니다")}</h2><p class="org"><b>과목 개요</b>${e(c.개요)}</p><p class="org"><b>학습자</b>참여대학의 학부생입니다. 전공이 서로 달라 비전공자도 따라올 입구와 전공자를 위한 깊이를 함께 둡니다.</p></div>${A.목표 ? `<ol>${줄들(A.목표.할수있는것).map(x => `<li>${e(x)}</li>`).join("")}</ol>` : ""}</div></section>
+<section class="con2"><div class="in"><p class="k">내용 분석</p><h2>막히기 쉬운 곳부터 봤습니다</h2><p class="lead">${A.결론 ? e(분.핵심) + " " : ""}내용의 성격은 ${e(분.내용성격)}입니다.</p>${막힘.length ? `<ul class="hard">${막힘.map(x => `<li>${e(x)}</li>`).join("")}</ul><p class="small">어려운 대목은 과목 개요를 보고 짐작한 것입니다. 교수님 자료를 읽은 뒤 바로잡습니다.</p>` : `<p class="lead">어려운 대목은 교수님 자료를 읽은 뒤 적습니다.</p>`}</div></section>
+<section class="flow dark"><div class="in"><p class="k">13주의 흐름</p><h2>${A.주차 ? `${["", "한", "두", "세", "네", "다섯"][A.학습흐름.length]} 걸음으로 13주를 이어 갑니다` : 줄들(A.학습흐름).length ? "큰 흐름을 먼저 정합니다" : "13주의 흐름은 자료를 받은 뒤 함께 정합니다"}</h2>${줄들(A.학습흐름).length ? `<ol class="ph">${A.학습흐름.map(f => `<li>${f.주 ? `<em>${f.주[0]}~${f.주[1]}주</em>` : ""}<b>${e(f.단계)}</b>${e(f.내용)}<span>${e(f.방법)}</span>${줄들(f.특화영상).map(x => `<small>특화영상 후보: ${e(x)}</small>`).join("")}</li>`).join("")}</ol>` : ""}
+${A.주차 ? `<ol class="w13">${A.주차.map((w, i) => `<li${w[3] ? ' class="sp"' : ""}><span class="n">${i + 1}주</span><b>${e(w[0])}</b><span class="se">${w[1].map(e).join(" / ")}</span><span class="q">“${e(w[2])}”${w[3] ? `<small>${e(w[3])}</small>` : ""}</span></li>`).join("")}</ol>` : `<p class="later"><b>주차별 주제는 아직 비워 두었습니다</b>교수님이 다룰 주제를 정해 주시면 13주, 주마다 3차시의 구성안을 먼저 만들어 드립니다.</p>`}</div></section>
+<section class="how"><div class="in"><p class="k">교수설계 전략</p><div class="top2"><h2>바탕은 <span style="white-space:nowrap">${e(설.기본유형)}입니다</span></h2><p>${e(설.전략)}</p></div>
+<ol class="tpl" aria-label="기본 차시의 틀"><li><b>도입</b>3분<br>질문과 목표</li><li><b>모듈 1</b>7분<br>핵심 개념, 확인 질문</li><li><b>모듈 2</b>7분<br>보고 이해하기, 확인 질문</li><li><b>모듈 3</b>6분<br>적용과 사례, 확인 질문</li><li><b>정리</b>3분<br>요약과 평가</li></ol><p class="small">모든 차시가 쓰는 기본 틀입니다. 길이는 내용에 따라 조정합니다.</p>
+${줄들(설.다르게가는구간).length ? `<ul class="exc">${설.다르게가는구간.map(x => `<li><b>${e(x.언제)}</b><i>${e(x.유형)}</i><span>${e(x.이유)}</span></li>`).join("")}</ul>` : ""}${설.확인방법 ? `<p class="lead"><b style="color:var(--ink)">배운 것은 이렇게 확인합니다.</b> ${e(설.확인방법)}</p>` : ""}</div></section>
+<section class="dir"><div class="in"><div class="hd"><p class="k">과정 전체의 연출</p><h2>${e(연.콘셉트이름)}</h2></div><p class="tx">${e(연.콘셉트)}${연.이유 ? `<br>${e(연.이유)}` : ""}</p><dl><div><dt>주로 쓰는 연출</dt><dd>${e(연.주연출)}</dd></div><div><dt>곁들이는 연출</dt><dd>${e(연.보조연출)}</dd></div><div><dt>기본 화면</dt><dd>${e(연.기본화면)}</dd></div></dl></div></section>
+<section><div class="in"><p class="k">특화영상을 넣을 대목</p><h2>${특.length}곳을 후보로 골랐습니다</h2><p class="lead">편수를 약속하는 것이 아니라, 교수님과 협의할 후보입니다.</p>${특.every(x => x.장면) && 특.length ? `<div class="sps">${특.map((x, i) => `<article id="sp${i}">${특화(x, i)}</article>`).join("")}</div>` : `<ul class="two2">${특.map(x => `<li><h3>${e(x.대목)}</h3><p>${e([x.상황, x.연출].filter(Boolean).join(", "))}</p><p class="q">“${e(x.질문)}”</p>${x.이유 ? `<p>${e(x.이유)}</p>` : ""}${x.줄이면 ? `<p class="small">작게 만든다면: ${e(x.줄이면)}</p>` : ""}</li>`).join("")}</ul>`}</div></section>
+<section class="why"><div class="in"><p class="k">이렇게 정한 이유</p><h2>근거와 한계를 함께 적었습니다</h2>${결정.map(d => `<article><h3>${e(d.결정)}</h3><dl>${[["자료에서 본 이유", d.자료], ["정한 이유", d.이유], ["연구에서 확인된 것", d.연구], ["말할 수 없는 것", d.한계]].filter(x => x[1]).map(x => `<dt>${x[0]}</dt><dd>${e(x[1])}</dd>`).join("")}${줄들(d.연구들).map(r => `<dt>${r.구분?.includes("오해") ? "학습자에 대한 연구" : "방법에 대한 연구"}</dt><dd>${e(r.내용)}${r.한계 ? `<br><span style="color:var(--sub)">한계: ${e(r.한계)}</span>` : ""}<br><a href="${주소(r.주소)}" target="_blank" rel="noopener">${e(r.출처)}</a></dd>`).join("")}${d.뺀 ? `<dt>검토하고 뺀 것</dt><dd>${e(d.뺀)}</dd>` : ""}${줄들(d.출처).length ? `<dt>출처</dt><dd class="ds">${d.출처.map(r => `<a href="${주소(r[1])}" target="_blank" rel="noopener">${e(r[0])}</a>`).join("")}</dd>` : ""}</dl></article>`).join("")}</div></section>
+<section class="chk"><div class="in"><p class="k">확인 사항</p><h2>함께 정해 주세요</h2><ul>${줄들(확.교수님질문).map(x => `<li><b>교수님</b>${e(x)}</li>`).join("")}${줄들(확.담당자질문).map(x => `<li><b>담당자님</b>${e(x)}</li>`).join("")}${확.먼저볼시안 ? `<li><b>먼저 볼 시안</b>${e(확.먼저볼시안)}</li>` : ""}${확.나눌내용 ? `<li><b>과목 사이</b>${e(확.나눌내용)}</li>` : ""}${확.전문가확인 ? `<li><b>제작 전 확인</b>${e(확.전문가확인)}</li>` : ""}</ul></div></section>
+<section class="end dark"><div class="in"><p><b>차시 하나는 이렇게 자세히 풉니다</b>과정 기획안이 확정되면 대표 차시부터 장면과 이유를 풀어 보여 드립니다. 가상의 통계 과목으로 만든 예시입니다.</p><a class="pill" href="#plan">차시 예시 보기</a>${뒤 ? `<a class="pill ghost" href="#c-${뒤.번호}">다음 과목: ${e(뒤.이름)}</a>` : '<a class="pill ghost" href="#">전체 현황으로</a>'}</div></section></div>`;
+};
+
+const 모드 = x => { 상태.예시 = x; 상태.거름 = null; 상태.찾기 = ""; 상태.전부 = false; 읽기(); 전체(); $("m0").setAttribute("aria-pressed", !x); $("m1").setAttribute("aria-pressed", x); $("note").hidden = !x; document.body.classList.toggle("ex", x) };
+const 틀 = document.createElement("iframe"); 틀.title = "차시 예시"; let 지금 = "", 가림 = false;
+const 이동 = () => {
+  const h = location.hash, m = h.match(/^#c-(\d+)$/), c = m && B.과목.some(x => x.번호 === m[1]);
+  if (h === "#plan") { if (!틀.getAttribute("src")) 틀.src = "../plan/plan-3.html#in"; if (!틀.isConnected) $("view").append(틀); $("back").href = 지금 ? "#c-" + 지금 : "#"; $("view").hidden = false; 가림 = true; document.body.style.overflow = "hidden"; $("back").focus(); return }
+  $("view").hidden = true; document.body.style.overflow = "";
+  if (가림 && c && 지금 === m[1]) { 가림 = false; return } 가림 = false;
+  if (!지금 && c) 위치 = scrollY;
+  $("home").hidden = !!c; $("course").hidden = !c;
+  if (c) { for (const i in 답) delete 답[i]; 과정(m[1]); scrollTo({ top: 0, behavior: "instant" }) } else if (지금) scrollTo({ top: 위치, behavior: "instant" });
+  지금 = c ? m[1] : "";
+};
+document.addEventListener("click", v => {
+  const b = v.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (b.id === "m0" || b.id === "m1") { 모드(b.id === "m1"); if (지금) 과정(지금) }
+  else if (d.g) { 상태.묶음 = d.g; 그림() }
+  else if (d.f) { const f = +d.f; 상태.거름 = 상태.거름 === f ? null : f; 그림() }
+  else if (d.who) { 상태.누구 = d.who; 상태.전부 = false; $("left").innerHTML = 왼쪽(); $("left").querySelector(`[data-who="${d.who}"]`).focus() }
+  else if (d.all) { 상태.전부 = true; $("left").innerHTML = 왼쪽() }
+  else if (d.go) { 상태.묶음 = d.go; 상태.찾기 = $("q").value = d.q; 그림(); if (innerWidth <= 1100) document.querySelector(".map").scrollIntoView() }
+  else if (d.a) { const [i, j] = d.a.split("-").map(Number); 답[i] = 답[i] === j ? null : j; $("sp" + i).innerHTML = 특화(B.과목.find(c => c.번호 === 지금).안.특화영상[i], i); $("sp" + i).querySelector(`[data-a="${d.a}"]`).focus({ preventScroll: true }) }
+});
+document.addEventListener("input", v => { if (v.target.id === "q") { 상태.찾기 = v.target.value; 그림() } });
+document.addEventListener("pointerover", v => { const a = v.target.closest?.("#left [data-c]"); document.querySelectorAll(".row.hi").forEach(x => x.classList.remove("hi")); if (a) document.querySelector(`.row[data-c="${a.dataset.c}"]`)?.classList.add("hi") });
+if (!window.예시 || window.현황.시작) document.querySelector(".sw").hidden = true;
+모드(상태.예시); addEventListener("hashchange", 이동); 이동();
+}
+</script>
+</body>
+</html>
